@@ -22,7 +22,7 @@
   "observability": { "enabled": true },
   "vars": {
     // Google OAuth "웹 애플리케이션" client ID (공개 값). 비어 있으면 로그인 화면에 설정 안내가 뜬다.
-    "GOOGLE_CLIENT_ID": "",
+    "GOOGLE_CLIENT_ID": "1043360097075-0b01bgltq821lpedjhpqdk5gnt2p3066.apps.googleusercontent.com",
     // "first-user": 첫 가입자(+ALLOWED_EMAILS)만 허용, "open": 누구나 가입
     "SIGNUP_MODE": "first-user"
   }
