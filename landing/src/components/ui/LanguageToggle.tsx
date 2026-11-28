@@ -1,7 +1,6 @@
-"use client";
-
 import Link from "next/link";
-import type { Lang, LegalType } from "@/types";
+import { legalLanguages, legalLocales, type Lang } from "@/lib/legal";
+import type { LegalType } from "@/types";
 
 interface LanguageToggleProps {
   currentLang: Lang;
@@ -13,30 +12,27 @@ export default function LanguageToggle({
   currentType,
 }: LanguageToggleProps) {
   return (
-    <div className="flex items-center gap-2 text-sm">
-      <Link
-        href={`/en/${currentType}`}
-        scroll={false}
-        className={`transition-colors duration-150 ${
-          currentLang === "en"
-            ? "font-medium text-foreground"
-            : "text-text-secondary hover:text-foreground"
-        }`}
-      >
-        EN
-      </Link>
-      <span className="text-border">|</span>
-      <Link
-        href={`/ko/${currentType}`}
-        scroll={false}
-        className={`transition-colors duration-150 ${
-          currentLang === "ko"
-            ? "font-medium text-foreground"
-            : "text-text-secondary hover:text-foreground"
-        }`}
-      >
-        KR
-      </Link>
-    </div>
+    <nav aria-label={legalLocales[currentLang].language} className="mb-6">
+      <ul className="flex flex-wrap gap-x-2 gap-y-1">
+        {legalLanguages.map((lang) => (
+          <li key={lang}>
+            <Link
+              href={`/${lang}/${currentType}`}
+              hrefLang={lang}
+              lang={lang}
+              scroll={false}
+              aria-current={lang === currentLang ? "page" : undefined}
+              className={`inline-flex min-h-11 items-center rounded-md px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                lang === currentLang
+                  ? "bg-foreground font-medium text-background"
+                  : "text-text-secondary hover:bg-border hover:text-foreground"
+              }`}
+            >
+              {legalLocales[lang].name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

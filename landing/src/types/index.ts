@@ -29,5 +29,4 @@ export interface LegalDocument {
   sections: LegalSection[];
 }
 
-export type Lang = "en" | "ko";
 export type LegalType = "terms" | "privacy";

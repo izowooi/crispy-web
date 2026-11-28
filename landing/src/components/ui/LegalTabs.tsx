@@ -1,37 +1,35 @@
-"use client";
-
 import Link from "next/link";
-import type { Lang, LegalType } from "@/types";
+import { getLegalDocument, legalLocales, type Lang } from "@/lib/legal";
+import type { LegalType } from "@/types";
 
 interface LegalTabsProps {
   currentType: LegalType;
   currentLang: Lang;
 }
 
-const tabs: { type: LegalType; label: string }[] = [
-  { type: "terms", label: "Terms of Service" },
-  { type: "privacy", label: "Privacy Policy" },
-];
+const tabs: LegalType[] = ["terms", "privacy"];
 
 export default function LegalTabs({ currentType, currentLang }: LegalTabsProps) {
   return (
-    <div role="tablist" className="flex gap-6 border-b border-border">
-      {tabs.map((tab) => (
+    <nav
+      aria-label={legalLocales[currentLang].documents}
+      className="flex flex-wrap gap-x-6 border-b border-border"
+    >
+      {tabs.map((type) => (
         <Link
-          key={tab.type}
-          href={`/${currentLang}/${tab.type}`}
+          key={type}
+          href={`/${currentLang}/${type}`}
           scroll={false}
-          role="tab"
-          aria-selected={currentType === tab.type}
-          className={`pb-3 text-sm transition-colors duration-150 ${
-            currentType === tab.type
-              ? "border-b-2 border-foreground font-medium text-foreground"
-              : "text-text-secondary hover:text-foreground"
+          aria-current={currentType === type ? "page" : undefined}
+          className={`inline-flex min-h-11 items-center border-b-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            currentType === type
+              ? "border-foreground font-medium text-foreground"
+              : "border-transparent text-text-secondary hover:text-foreground"
           }`}
         >
-          {tab.label}
+          {getLegalDocument(currentLang, type).title}
         </Link>
       ))}
-    </div>
+    </nav>
   );
 }
