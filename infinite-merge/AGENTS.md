@@ -10,6 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # ai-merge (인피니티 머지)
 
+`crispy-web` 모노레포의 Layer 3 지침이다. 상위 Layer 2 지침은 `../AGENTS.md`를 따르고, 충돌하면 이 문서를 우선한다.
+
 Word-alchemy game (Infinite Craft mechanic, 오행 start set). Hosted at https://merge.zowoo.uk on Cloudflare Workers (OpenNext) + D1 with guest play on the operator's Claude Haiku credits; local runs can also use the player's own ChatGPT plan via Sign in with ChatGPT (SIWC).
 
 ## Commands

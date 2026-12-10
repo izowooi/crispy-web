@@ -2,6 +2,8 @@
 
 이 문서는 **MUSE CUP : 이상형 월드컵 (`dream-girl-world-cup`)** 프로젝트를 이어받아 작업하는 AI 에이전트(Antigravity, Claude Code, Cursor, Codex 등)와 개발자를 위한 핵심 지침서입니다.
 
+`crispy-web` 모노레포의 Layer 3 지침이며, 상위 Layer 2 지침은 `../AGENTS.md`를 따릅니다. 충돌하면 이 문서를 우선합니다.
+
 ---
 
 ## 1. 프로젝트 개요 (Project Overview)
