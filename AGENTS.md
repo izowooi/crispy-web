@@ -48,6 +48,7 @@ L3 열이 `O`인 폴더는 자체 `AGENTS.md`가 있으니 그것을 먼저 읽�
 | `imgblend` | ImgBlend — Qwen AI 이미지 편집 | Next.js 15, Pages(next-on-pages) | `imgblend.pages.dev` | - |
 | `gen-nai` | NovelAI 이미지 생성 체험 (`web`, `queue-worker`, `char-collector`) | Next.js, Pages + Worker | `gennai.pages.dev` | O |
 | `gen-nai-s2` | 태그 기반 NovelAI 로컬 이미지 생성기 (`web`, `queue-worker`) | Next.js, 로컬 실행 | - | - |
+| `layer-psd` | LayerD Studio — AI 깊이 레이어 분리 & PSD 내보내기 (허용 IP 전용, D1 월 400회 제한) | Vite + Worker + D1 | `layer.zowoo.uk` | O |
 | `localize-cover` | Coverloc — 커버 이미지 텍스트 현지화 (웹 + CLI) | Python | - | - |
 
 ### 가족·개인 미디어와 기록

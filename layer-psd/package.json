@@ -1,0 +1,42 @@
+{
+  "name": "layer-psd",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI-powered photo-to-layer decomposition studio with interactive 3D depth viewer and Photoshop PSD export on Cloudflare Workers.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -n WORKER,WEB -c yellow,cyan \"npm run dev:worker\" \"npm run dev:web\"",
+    "dev:worker": "wrangler dev --port 8787",
+    "dev:web": "vite --port 5173",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.worker.json && tsc --noEmit -p tsconfig.test.json",
+    "build": "npm run typecheck && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "db:migrate:local": "wrangler d1 migrations apply layer-psd --local",
+    "db:migrate": "wrangler d1 migrations apply layer-psd --remote",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "ag-psd": "^28.1.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260401.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "wrangler": "^4.151.0"
+  }
+}
