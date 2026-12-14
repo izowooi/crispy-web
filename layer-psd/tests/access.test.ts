@@ -1,16 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  LOGIN_MAX_FAILURES,
+  SESSION_COOKIE_NAME,
   checkAndConsumeMonthlyQuota,
+  createSessionToken,
+  extractCookie,
   getKstMonthKey,
   getMonthlyUsage,
-  isIpAllowed,
-  parseAllowedIps,
+  verifyPassword,
+  verifySessionToken,
 } from '../worker/access';
 import worker, { type Env } from '../worker/index';
 
 class FakeD1Database {
-  private rows = new Map<string, number>();
+  private usage = new Map<string, number>();
+  private failures = new Map<string, number>();
 
   prepare(query: string) {
     const db = this;
@@ -21,8 +26,8 @@ class FakeD1Database {
             if (query.includes('INSERT INTO monthly_ip_usage')) {
               const [ip, month] = args as [string, string];
               const key = `${ip}|${month}`;
-              if (!db.rows.has(key)) {
-                db.rows.set(key, 0);
+              if (!db.usage.has(key)) {
+                db.usage.set(key, 0);
               }
             }
             return { success: true };
@@ -31,19 +36,32 @@ class FakeD1Database {
             if (query.includes('SELECT count FROM monthly_ip_usage')) {
               const [ip, month] = args as [string, string];
               const key = `${ip}|${month}`;
-              if (!db.rows.has(key)) return null;
-              return { count: db.rows.get(key)! } as T;
+              if (!db.usage.has(key)) return null;
+              return { count: db.usage.get(key)! } as T;
             }
             if (query.includes('UPDATE monthly_ip_usage SET count = count + 1')) {
               const [, ip, month, limit] = args as [number, string, string, number];
               const key = `${ip}|${month}`;
-              const current = db.rows.get(key) ?? 0;
+              const current = db.usage.get(key) ?? 0;
               if (current < limit) {
                 const next = current + 1;
-                db.rows.set(key, next);
+                db.usage.set(key, next);
                 return { count: next } as T;
               }
               return null;
+            }
+            if (query.includes('SELECT count FROM auth_failures')) {
+              const [ip, windowStart] = args as [string, number];
+              const key = `${ip}|${windowStart}`;
+              if (!db.failures.has(key)) return null;
+              return { count: db.failures.get(key)! } as T;
+            }
+            if (query.includes('INSERT INTO auth_failures')) {
+              const [ip, windowStart] = args as [string, number];
+              const key = `${ip}|${windowStart}`;
+              const next = (db.failures.get(key) ?? 0) + 1;
+              db.failures.set(key, next);
+              return { count: next } as T;
             }
             return null;
           },
@@ -53,28 +71,33 @@ class FakeD1Database {
   }
 }
 
-test('parseAllowedIps parses comma/newline lists and ignores comments', () => {
-  const list = parseAllowedIps(`
-    # home
-    203.0.113.10,
-    ::ffff:198.51.100.20
-    192.0.2.0/24
-  `);
-  assert.deepEqual(list, ['203.0.113.10', '198.51.100.20', '192.0.2.0/24']);
+test('verifyPassword matches exact secret and rejects mismatches or empty secret', async () => {
+  assert.equal(await verifyPassword('demo-secret', 'demo-secret'), true);
+  assert.equal(await verifyPassword('demo-secre', 'demo-secret'), false);
+  assert.equal(await verifyPassword('demo-secret ', 'demo-secret'), false);
+  assert.equal(await verifyPassword('', ''), false);
 });
 
-test('isIpAllowed enforces fail-closed exact and CIDR matching', () => {
-  const allow = parseAllowedIps('203.0.113.10, 192.0.2.0/24, 2001:db8::1');
-  assert.equal(isIpAllowed('203.0.113.10', allow), true);
-  assert.equal(isIpAllowed('::ffff:203.0.113.10', allow), true);
-  assert.equal(isIpAllowed('192.0.2.42', allow), true);
-  assert.equal(isIpAllowed('2001:DB8::1', allow), true);
+test('signed session tokens verify valid tokens and reject tampered, expired, or rotated secrets', async () => {
+  const now = Date.UTC(2026, 11, 14, 2, 0, 0);
+  const token = await createSessionToken('secret-v1', now, 3600);
 
-  assert.equal(isIpAllowed('203.0.113.11', allow), false);
-  assert.equal(isIpAllowed('192.0.3.1', allow), false);
-  assert.equal(isIpAllowed('', allow), false);
-  assert.equal(isIpAllowed(null, allow), false);
-  assert.equal(isIpAllowed('203.0.113.10', []), false);
+  assert.equal(await verifySessionToken(token, 'secret-v1', now + 1000), true);
+  // Expired
+  assert.equal(await verifySessionToken(token, 'secret-v1', now + 3600 * 1000), false);
+  // Password rotated -> old cookie immediately rejected
+  assert.equal(await verifySessionToken(token, 'secret-v2', now + 1000), false);
+  // Tampered payload
+  const [, sig] = token.split('.');
+  assert.equal(await verifySessionToken(`9999999999.${sig}`, 'secret-v1', now + 1000), false);
+  // Tampered signature
+  assert.equal(await verifySessionToken(`${token.slice(0, -1)}A`, 'secret-v1', now + 1000), false);
+});
+
+test('extractCookie parses cookie header values cleanly', () => {
+  const header = `foo=bar; ${SESSION_COOKIE_NAME}=123.abc-def; other=1`;
+  assert.equal(extractCookie(header, SESSION_COOKIE_NAME), '123.abc-def');
+  assert.equal(extractCookie(header, 'missing'), null);
 });
 
 test('getKstMonthKey uses UTC+9 month boundaries', () => {
@@ -82,39 +105,37 @@ test('getKstMonthKey uses UTC+9 month boundaries', () => {
   assert.equal(getKstMonthKey(new Date('2026-12-31T15:00:00Z')), '2027-01');
 });
 
-test('checkAndConsumeMonthlyQuota enforces per-IP monthly cap and resets next month', async () => {
+test('checkAndConsumeMonthlyQuota enforces per-IP monthly cap for IPv4 and IPv6 and resets next month', async () => {
   const db = new FakeD1Database() as unknown as D1Database;
   const dec = new Date('2026-12-12T06:00:00Z');
   const jan = new Date('2027-01-01T00:00:00Z');
 
   for (let i = 1; i <= 3; i++) {
-    const q = await checkAndConsumeMonthlyQuota(db, '203.0.113.10', 3, dec);
+    const q = await checkAndConsumeMonthlyQuota(db, '2001:db8::1', 3, dec);
     assert.equal(q.allowed, true);
     assert.equal(q.used, i);
     assert.equal(q.remaining, 3 - i);
   }
 
-  const blocked = await checkAndConsumeMonthlyQuota(db, '203.0.113.10', 3, dec);
+  const blocked = await checkAndConsumeMonthlyQuota(db, '2001:DB8::1', 3, dec);
   assert.equal(blocked.allowed, false);
   assert.equal(blocked.used, 3);
   assert.equal(blocked.remaining, 0);
 
-  // Another IP is unaffected
-  const otherIp = await checkAndConsumeMonthlyQuota(db, '198.51.100.7', 3, dec);
+  const otherIp = await checkAndConsumeMonthlyQuota(db, '203.0.113.10', 3, dec);
   assert.equal(otherIp.allowed, true);
   assert.equal(otherIp.used, 1);
 
-  // Next month resets quota
-  const nextMonth = await checkAndConsumeMonthlyQuota(db, '203.0.113.10', 3, jan);
+  const nextMonth = await checkAndConsumeMonthlyQuota(db, '2001:db8::1', 3, jan);
   assert.equal(nextMonth.allowed, true);
   assert.equal(nextMonth.month, '2027-01');
   assert.equal(nextMonth.used, 1);
 
-  const peek = await getMonthlyUsage(db, '203.0.113.10', 3, jan);
+  const peek = await getMonthlyUsage(db, '2001:db8::1', 3, jan);
   assert.equal(peek.used, 1);
 });
 
-test('worker blocks disallowed IPs on both pages and API, allows allowlisted IPs, and enforces 429', async () => {
+test('worker enforces password gate for all IPs, throttles brute-force, allows authenticated IPv4/IPv6, and enforces monthly 429', async () => {
   const db = new FakeD1Database() as unknown as D1Database;
   let assetsCalls = 0;
   const env: Env = {
@@ -122,45 +143,103 @@ test('worker blocks disallowed IPs on both pages and API, allows allowlisted IPs
     ASSETS: {
       async fetch() {
         assetsCalls++;
-        return new Response('<html>ok</html>', { headers: { 'Content-Type': 'text/html' } });
+        return new Response('<html>app</html>', { headers: { 'Content-Type': 'text/html' } });
       },
     } as unknown as Fetcher,
-    ALLOWED_IPS: '203.0.113.10',
+    ACCESS_PASSWORD: 'test-gate-password',
     GEMINI_API_KEY: 'test-key-not-real',
     MONTHLY_IP_LIMIT: '2',
   };
 
-  // Disallowed IP -> 403 HTML without calling ASSETS
-  const deniedPage = await worker.fetch(
-    new Request('https://layer.zowoo.uk/', { headers: { 'CF-Connecting-IP': '198.51.100.99' } }),
-    env
+  // Fail-closed when ACCESS_PASSWORD is missing
+  const misconfigured = await worker.fetch(
+    new Request('https://layer.zowoo.uk/'),
+    { ...env, ACCESS_PASSWORD: '' }
   );
-  assert.equal(deniedPage.status, 403);
-  assert.equal(assetsCalls, 0);
+  assert.equal(misconfigured.status, 503);
 
-  // Disallowed IP on API -> 403 JSON
-  const deniedApi = await worker.fetch(
-    new Request('https://layer.zowoo.uk/api/health', {
-      headers: { 'CF-Connecting-IP': '198.51.100.99' },
+  // Unauthenticated HTML navigation -> 200 Password Gate HTML without calling ASSETS
+  const gatePage = await worker.fetch(
+    new Request('https://layer.zowoo.uk/', {
+      headers: { 'CF-Connecting-IP': '2001:db8::99', Accept: 'text/html' },
     }),
     env
   );
-  assert.equal(deniedApi.status, 403);
-  const deniedJson = (await deniedApi.json()) as { ok: boolean };
-  assert.equal(deniedJson.ok, false);
+  assert.equal(gatePage.status, 200);
+  assert.match(await gatePage.text(), /접근 암호 입력/);
+  assert.equal(assetsCalls, 0);
 
-  // Allowed IP on page -> serves ASSETS
+  // Unauthenticated static asset -> 401 without calling ASSETS
+  const deniedAsset = await worker.fetch(
+    new Request('https://layer.zowoo.uk/assets/index.js', {
+      headers: { 'CF-Connecting-IP': '2001:db8::99' },
+    }),
+    env
+  );
+  assert.equal(deniedAsset.status, 401);
+  assert.equal(assetsCalls, 0);
+
+  // Unauthenticated API -> 401 JSON
+  const deniedApi = await worker.fetch(
+    new Request('https://layer.zowoo.uk/api/health', {
+      headers: { 'CF-Connecting-IP': '2001:db8::99' },
+    }),
+    env
+  );
+  assert.equal(deniedApi.status, 401);
+
+  // Brute-force login failures get throttled after LOGIN_MAX_FAILURES
+  for (let i = 0; i < LOGIN_MAX_FAILURES; i++) {
+    const wrong = await worker.fetch(
+      new Request('https://layer.zowoo.uk/api/auth/login', {
+        method: 'POST',
+        headers: { 'CF-Connecting-IP': '198.51.100.50', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: 'wrong' }),
+      }),
+      env
+    );
+    assert.equal(wrong.status, 401);
+  }
+  const throttled = await worker.fetch(
+    new Request('https://layer.zowoo.uk/api/auth/login', {
+      method: 'POST',
+      headers: { 'CF-Connecting-IP': '198.51.100.50', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: 'test-gate-password' }),
+    }),
+    env
+  );
+  assert.equal(throttled.status, 429);
+
+  // Valid login from any IP (including IPv6) sets HttpOnly Secure cookie
+  const loginRes = await worker.fetch(
+    new Request('https://layer.zowoo.uk/api/auth/login', {
+      method: 'POST',
+      headers: { 'CF-Connecting-IP': '2001:db8::42', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: 'test-gate-password' }),
+    }),
+    env
+  );
+  assert.equal(loginRes.status, 200);
+  const setCookie = loginRes.headers.get('Set-Cookie') || '';
+  assert.match(setCookie, new RegExp(`^${SESSION_COOKIE_NAME}=`));
+  assert.match(setCookie, /HttpOnly/);
+  assert.match(setCookie, /Secure/);
+  const cookiePair = setCookie.split(';')[0];
+
+  // Authenticated page -> delegates to ASSETS
   const allowedPage = await worker.fetch(
-    new Request('https://layer.zowoo.uk/', { headers: { 'CF-Connecting-IP': '203.0.113.10' } }),
+    new Request('https://layer.zowoo.uk/', {
+      headers: { 'CF-Connecting-IP': '2001:db8::42', Cookie: cookiePair },
+    }),
     env
   );
   assert.equal(allowedPage.status, 200);
   assert.equal(assetsCalls, 1);
 
-  // Allowed IP on /api/health -> 200, does not consume quota
+  // Authenticated /api/health -> 200, does not consume quota
   const healthRes = await worker.fetch(
     new Request('https://layer.zowoo.uk/api/health', {
-      headers: { 'CF-Connecting-IP': '203.0.113.10' },
+      headers: { 'CF-Connecting-IP': '2001:db8::42', Cookie: cookiePair },
     }),
     env
   );
@@ -188,7 +267,11 @@ test('worker blocks disallowed IPs on both pages and API, allows allowlisted IPs
       const res = await worker.fetch(
         new Request('https://layer.zowoo.uk/api/test-connection', {
           method: 'POST',
-          headers: { 'CF-Connecting-IP': '203.0.113.10', 'Content-Type': 'application/json' },
+          headers: {
+            'CF-Connecting-IP': '2001:db8::42',
+            Cookie: cookiePair,
+            'Content-Type': 'application/json',
+          },
           body: '{}',
         }),
         env
@@ -197,11 +280,14 @@ test('worker blocks disallowed IPs on both pages and API, allows allowlisted IPs
       assert.equal(res.headers.get('X-RateLimit-Used'), String(i));
     }
 
-    // 3rd call hits monthly limit (2)
     const limited = await worker.fetch(
       new Request('https://layer.zowoo.uk/api/test-connection', {
         method: 'POST',
-        headers: { 'CF-Connecting-IP': '203.0.113.10', 'Content-Type': 'application/json' },
+        headers: {
+          'CF-Connecting-IP': '2001:db8::42',
+          Cookie: cookiePair,
+          'Content-Type': 'application/json',
+        },
         body: '{}',
       }),
       env
@@ -211,4 +297,15 @@ test('worker blocks disallowed IPs on both pages and API, allows allowlisted IPs
   } finally {
     globalThis.fetch = originalFetch;
   }
+
+  // Logout clears cookie
+  const logoutRes = await worker.fetch(
+    new Request('https://layer.zowoo.uk/api/auth/logout', {
+      method: 'POST',
+      headers: { Cookie: cookiePair },
+    }),
+    env
+  );
+  assert.equal(logoutRes.status, 200);
+  assert.match(logoutRes.headers.get('Set-Cookie') || '', /Max-Age=0/);
 });

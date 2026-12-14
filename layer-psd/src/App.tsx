@@ -8,6 +8,7 @@ import {
   ImagePlus,
   Layers,
   Loader2,
+  LogOut,
   Settings,
   Sparkles,
   Upload,
@@ -516,6 +517,14 @@ export default function App() {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      window.location.reload();
+    }
+  };
+
   const handleLoadDemo = async () => {
     try {
       const demo = await loadDemoProject();
@@ -686,6 +695,16 @@ export default function App() {
               </span>
             )}
             <Settings className="w-3.5 h-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/4 px-2.5 py-1.5 text-xs text-[#c8cac1] hover:bg-white/10 hover:text-[#f0efe9] transition-colors"
+            title="로그아웃"
+            aria-label="로그아웃"
+          >
+            <LogOut className="w-3.5 h-3.5" />
           </button>
 
           {project && readyLayerCount > 0 && (

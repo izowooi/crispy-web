@@ -1,10 +1,17 @@
 import {
+  SESSION_COOKIE_NAME,
+  buildClearSessionCookie,
+  buildSessionCookie,
   checkAndConsumeMonthlyQuota,
+  createSessionToken,
+  extractCookie,
   getMonthlyUsage,
-  isIpAllowed,
-  parseAllowedIps,
+  isLoginThrottled,
   rateLimitHeaders,
+  recordLoginFailure,
   resolveMonthlyLimit,
+  verifyPassword,
+  verifySessionToken,
   type QuotaStatus,
 } from './access';
 import {
@@ -22,11 +29,10 @@ export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
   GEMINI_API_KEY?: string;
-  ALLOWED_IPS?: string;
+  ACCESS_PASSWORD?: string;
   MONTHLY_IP_LIMIT?: string;
   GEMINI_IMAGE_MODEL?: string;
   GEMINI_VISION_MODEL?: string;
-  DEV_ALLOW_LOCALHOST?: string;
 }
 
 function jsonResponse(
@@ -44,32 +50,162 @@ function jsonResponse(
   });
 }
 
-function forbiddenResponse(isApi: boolean): Response {
-  if (isApi) {
-    return jsonResponse({ ok: false, error: '접근이 허용되지 않은 IP입니다.' }, 403);
-  }
+function passwordGateHtmlResponse(): Response {
   const html = `<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>403 Forbidden</title>
+  <title>LayerD Studio — 접근 인증</title>
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0c0a; color: #f0efe9; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-    main { max-width: 420px; padding: 32px; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; background: #121410; text-align: center; }
-    h1 { margin: 0 0 8px; font-size: 20px; }
-    p { margin: 0; font-size: 14px; color: #9c9e95; line-height: 1.6; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #0b0c0a;
+      color: #f0efe9;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      max-width: 380px;
+      padding: 28px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      background: #121410;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #d4ff3b;
+      color: #0b0c0a;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    p {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: #9c9e95;
+      line-height: 1.5;
+    }
+    form { display: flex; flex-direction: column; gap: 12px; }
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0b0c0a;
+      color: #f0efe9;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="password"]:focus { border-color: #d4ff3b; }
+    button {
+      width: 100%;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: #d4ff3b;
+      color: #0b0c0a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    button:hover { background: #e1ff70; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .err {
+      min-height: 18px;
+      font-size: 12px;
+      color: #fca5a5;
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>403 Forbidden</h1>
-    <p>허용된 IP에서만 접근할 수 있습니다.</p>
+    <div class="brand">
+      <div class="logo">L</div>
+      <span class="brand-name">LayerD Studio</span>
+    </div>
+    <h1>접근 암호 입력</h1>
+    <p>허가된 사용자만 입장할 수 있습니다. 암호를 입력해 주세요.</p>
+    <form id="gate-form" autocomplete="on">
+      <input
+        id="pw"
+        name="password"
+        type="password"
+        placeholder="암호"
+        autocomplete="current-password"
+        autofocus
+        required
+      />
+      <button id="submit-btn" type="submit">입장하기</button>
+      <div id="err" class="err" role="alert" aria-live="polite"></div>
+    </form>
   </main>
+  <script>
+    const form = document.getElementById('gate-form');
+    const pw = document.getElementById('pw');
+    const btn = document.getElementById('submit-btn');
+    const err = document.getElementById('err');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = '확인 중...';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pw.value }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          err.textContent = data.error || '암호가 올바르지 않습니다.';
+          pw.focus();
+          pw.select();
+          return;
+        }
+        window.location.reload();
+      } catch {
+        err.textContent = '네트워크 오류가 발생했습니다. 다시 시도해 주세요.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '입장하기';
+      }
+    });
+  </script>
 </body>
 </html>`;
+
   return new Response(html, {
-    status: 403,
+    status: 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
@@ -77,14 +213,18 @@ function forbiddenResponse(isApi: boolean): Response {
   });
 }
 
-function getClientIp(request: Request, env: Env): string | null {
+function getClientIp(request: Request): string {
   const cfIp = request.headers.get('CF-Connecting-IP');
   if (cfIp && cfIp.trim()) return cfIp.trim();
-  if (env.DEV_ALLOW_LOCALHOST === '1') {
-    const forwarded = request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim();
-    return forwarded || '127.0.0.1';
-  }
-  return null;
+  const forwarded = request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim();
+  return forwarded || '127.0.0.1';
+}
+
+function isHtmlNavigation(request: Request, pathname: string): boolean {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return false;
+  const accept = request.headers.get('Accept') || '';
+  if (accept.includes('text/html')) return true;
+  return pathname === '/' || !pathname.includes('.');
 }
 
 function resolveGeminiConfig(
@@ -145,24 +285,71 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname;
     const isApi = pathname.startsWith('/api/');
+    const isHttps = url.protocol === 'https:';
+    const clientIp = getClientIp(request);
 
-    // 1. Strict IP allowlist check on EVERY request (HTML, static assets, and API)
-    const clientIp = getClientIp(request, env);
-    const allowedIps = parseAllowedIps(env.ALLOWED_IPS);
-    if (!isIpAllowed(clientIp, allowedIps)) {
-      return forbiddenResponse(isApi);
+    // 1. Fail-closed if ACCESS_PASSWORD is not configured
+    const accessPassword = (env.ACCESS_PASSWORD || '').trim();
+    if (!accessPassword) {
+      return jsonResponse({ ok: false, error: '접근 암호가 설정되어 있지 않습니다.' }, 503);
     }
 
-    // 2. Non-API requests -> serve static assets via ASSETS binding
+    // 2. Public authentication routes
+    if (pathname === '/api/auth/logout' && request.method === 'POST') {
+      return jsonResponse({ ok: true }, 200, {
+        'Set-Cookie': buildClearSessionCookie(isHttps),
+      });
+    }
+
+    if (pathname === '/api/auth/login' && request.method === 'POST') {
+      if (await isLoginThrottled(env.DB, clientIp)) {
+        return jsonResponse(
+          { ok: false, error: '로그인 시도가 너무 많습니다. 15분 후 다시 시도해 주세요.' },
+          429
+        );
+      }
+
+      const body = await parseJsonBody(request);
+      const candidate = typeof body.password === 'string' ? body.password : '';
+      const matched = await verifyPassword(candidate, accessPassword);
+
+      if (!matched) {
+        await recordLoginFailure(env.DB, clientIp);
+        return jsonResponse({ ok: false, error: '암호가 올바르지 않습니다.' }, 401);
+      }
+
+      const token = await createSessionToken(accessPassword);
+      return jsonResponse({ ok: true }, 200, {
+        'Set-Cookie': buildSessionCookie(token, isHttps),
+      });
+    }
+
+    // 3. Require valid signed session cookie on EVERY other route (HTML, assets, and API)
+    const token = extractCookie(request.headers.get('Cookie'), SESSION_COOKIE_NAME);
+    const authenticated = await verifySessionToken(token, accessPassword);
+    if (!authenticated) {
+      if (isApi) {
+        return jsonResponse({ ok: false, error: '로그인이 필요합니다.' }, 401);
+      }
+      if (isHtmlNavigation(request, pathname)) {
+        return passwordGateHtmlResponse();
+      }
+      return new Response('Unauthorized', {
+        status: 401,
+        headers: { 'Cache-Control': 'no-store' },
+      });
+    }
+
+    // 4. Authenticated non-API requests -> serve static assets via ASSETS binding
     if (!isApi) {
       return env.ASSETS.fetch(request);
     }
 
     const monthlyLimit = resolveMonthlyLimit(env.MONTHLY_IP_LIMIT);
 
-    // 3. Health endpoint (read-only; does not consume monthly Gemini quota)
+    // 5. Health endpoint (read-only; does not consume monthly Gemini quota)
     if (pathname === '/api/health' && request.method === 'GET') {
-      const quota = await getMonthlyUsage(env.DB, clientIp!, monthlyLimit);
+      const quota = await getMonthlyUsage(env.DB, clientIp, monthlyLimit);
       return jsonResponse(
         {
           ok: true,
@@ -188,13 +375,13 @@ export default {
     const body = await parseJsonBody(request);
     const cfg = resolveGeminiConfig(request, body, env);
 
-    // 4. Route-specific input validation before consuming monthly quota
+    // 6. Gemini API routes (rate-limited per IP per KST month via D1)
     if (pathname === '/api/test-connection') {
       if (!cfg.apiKey) {
         return jsonResponse({ ok: false, error: 'GEMINI_API_KEY가 설정되어 있지 않습니다.' }, 400);
       }
 
-      const quota = await checkAndConsumeMonthlyQuota(env.DB, clientIp!, monthlyLimit);
+      const quota = await checkAndConsumeMonthlyQuota(env.DB, clientIp, monthlyLimit);
       if (!quota.allowed) {
         return jsonResponse(
           {
@@ -230,7 +417,7 @@ export default {
         return jsonResponse({ ok: false, error: '분석할 이미지가 없습니다.' }, 400);
       }
 
-      const quota = await checkAndConsumeMonthlyQuota(env.DB, clientIp!, monthlyLimit);
+      const quota = await checkAndConsumeMonthlyQuota(env.DB, clientIp, monthlyLimit);
       if (!quota.allowed) {
         return jsonResponse(
           {
@@ -265,7 +452,7 @@ export default {
         return jsonResponse({ ok: false, error: '원본 이미지(sourceImageUrl)가 필요합니다.' }, 400);
       }
 
-      const quota = await checkAndConsumeMonthlyQuota(env.DB, clientIp!, monthlyLimit);
+      const quota = await checkAndConsumeMonthlyQuota(env.DB, clientIp, monthlyLimit);
       if (!quota.allowed) {
         return jsonResponse(
           {

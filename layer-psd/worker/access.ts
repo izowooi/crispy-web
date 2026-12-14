@@ -7,6 +7,12 @@ export interface QuotaStatus {
 }
 
 export const DEFAULT_MONTHLY_IP_LIMIT = 400;
+export const SESSION_COOKIE_NAME = 'layer_psd_session';
+export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days
+export const LOGIN_WINDOW_SECONDS = 60 * 15; // 15 minutes
+export const LOGIN_MAX_FAILURES = 10;
+
+const encoder = new TextEncoder();
 
 export function normalizeIp(raw: string): string {
   const trimmed = raw.trim().toLowerCase();
@@ -16,71 +22,168 @@ export function normalizeIp(raw: string): string {
   return trimmed;
 }
 
-export function parseAllowedIps(raw: string | undefined): string[] {
-  if (!raw) return [];
-  const entries: string[] = [];
-  for (const line of raw.split(/\r?\n/)) {
-    const withoutComment = line.replace(/#.*$/, '').trim();
-    if (!withoutComment) continue;
-    for (const part of withoutComment.split(/[,\s]+/)) {
-      const normalized = normalizeIp(part);
-      if (normalized) entries.push(normalized);
+function toBase64Url(bytes: Uint8Array): string {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromBase64Url(input: string): Uint8Array | null {
+  if (!/^[A-Za-z0-9_-]+$/.test(input)) return null;
+  const padded = input + '='.repeat((4 - (input.length % 4)) % 4);
+  const base64 = padded.replace(/-/g, '+').replace(/_/g, '/');
+  try {
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
     }
+    return bytes;
+  } catch {
+    return null;
   }
-  return entries;
 }
 
-function parseIpv4ToUint32(ip: string): number | null {
-  const parts = ip.split('.');
-  if (parts.length !== 4) return null;
-  let result = 0;
-  for (const part of parts) {
-    if (!/^\d{1,3}$/.test(part)) return null;
-    const num = Number(part);
-    if (num < 0 || num > 255) return null;
-    result = ((result << 8) | num) >>> 0;
+function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a[i] ^ b[i];
   }
-  return result;
+  return diff === 0;
 }
 
-function matchesIpv4Cidr(clientIp: string, cidrEntry: string): boolean {
-  const slashIdx = cidrEntry.indexOf('/');
-  if (slashIdx === -1) return false;
-  const networkStr = cidrEntry.slice(0, slashIdx);
-  const prefixStr = cidrEntry.slice(slashIdx + 1);
-  if (!/^\d{1,2}$/.test(prefixStr)) return false;
-
-  const prefix = Number(prefixStr);
-  if (prefix < 0 || prefix > 32) return false;
-
-  const clientVal = parseIpv4ToUint32(clientIp);
-  const networkVal = parseIpv4ToUint32(networkStr);
-  if (clientVal === null || networkVal === null) return false;
-
-  if (prefix === 0) return true;
-  const mask = (0xffffffff << (32 - prefix)) >>> 0;
-  return (clientVal & mask) === (networkVal & mask);
+async function hmacSha256(secret: string, message: string): Promise<Uint8Array> {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(message));
+  return new Uint8Array(sig);
 }
 
 /**
- * Fail-closed IP allowlist check supporting exact IPv4, IPv6, and IPv4 CIDR rules.
+ * Constant-time password check using HMAC digests so password length/prefix timing does not leak.
  */
-export function isIpAllowed(
-  clientIp: string | null | undefined,
-  allowedEntries: string[]
-): boolean {
-  if (!clientIp || allowedEntries.length === 0) return false;
-  const normalized = normalizeIp(clientIp);
-  if (!normalized) return false;
+export async function verifyPassword(candidate: string, expected: string): Promise<boolean> {
+  if (!expected) return false;
+  const domain = 'layer-psd:password-check:v1';
+  const [a, b] = await Promise.all([
+    hmacSha256(domain, candidate),
+    hmacSha256(domain, expected),
+  ]);
+  return constantTimeEqual(a, b);
+}
 
-  for (const entry of allowedEntries) {
-    if (entry.includes('/')) {
-      if (matchesIpv4Cidr(normalized, entry)) return true;
-    } else if (normalized === entry) {
-      return true;
+/**
+ * Creates a stateless HMAC-SHA256 signed session token tied to the current ACCESS_PASSWORD.
+ * Changing ACCESS_PASSWORD automatically invalidates all existing sessions.
+ */
+export async function createSessionToken(
+  passwordSecret: string,
+  nowMs: number = Date.now(),
+  ttlSeconds: number = SESSION_TTL_SECONDS
+): Promise<string> {
+  const exp = Math.floor(nowMs / 1000) + ttlSeconds;
+  const payload = String(exp);
+  const sig = await hmacSha256(`layer-psd:session:v1:${passwordSecret}`, payload);
+  return `${payload}.${toBase64Url(sig)}`;
+}
+
+export async function verifySessionToken(
+  token: string | null | undefined,
+  passwordSecret: string,
+  nowMs: number = Date.now()
+): Promise<boolean> {
+  if (!token || !passwordSecret) return false;
+  const dotIdx = token.indexOf('.');
+  if (dotIdx <= 0 || dotIdx === token.length - 1) return false;
+
+  const payload = token.slice(0, dotIdx);
+  const sigStr = token.slice(dotIdx + 1);
+  if (!/^\d+$/.test(payload)) return false;
+
+  const exp = Number(payload);
+  const nowSec = Math.floor(nowMs / 1000);
+  if (!Number.isFinite(exp) || exp <= nowSec) return false;
+
+  const providedSig = fromBase64Url(sigStr);
+  if (!providedSig) return false;
+
+  const expectedSig = await hmacSha256(`layer-psd:session:v1:${passwordSecret}`, payload);
+  return constantTimeEqual(providedSig, expectedSig);
+}
+
+export function extractCookie(cookieHeader: string | null, name: string): string | null {
+  if (!cookieHeader) return null;
+  for (const part of cookieHeader.split(';')) {
+    const eqIdx = part.indexOf('=');
+    if (eqIdx === -1) continue;
+    const key = part.slice(0, eqIdx).trim();
+    if (key === name) {
+      return part.slice(eqIdx + 1).trim();
     }
   }
-  return false;
+  return null;
+}
+
+export function buildSessionCookie(token: string, isHttps: boolean): string {
+  const attrs = [
+    `${SESSION_COOKIE_NAME}=${token}`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Lax',
+    `Max-Age=${SESSION_TTL_SECONDS}`,
+  ];
+  if (isHttps) attrs.push('Secure');
+  return attrs.join('; ');
+}
+
+export function buildClearSessionCookie(isHttps: boolean): string {
+  const attrs = [
+    `${SESSION_COOKIE_NAME}=`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Lax',
+    'Max-Age=0',
+  ];
+  if (isHttps) attrs.push('Secure');
+  return attrs.join('; ');
+}
+
+export async function isLoginThrottled(
+  db: D1Database,
+  ip: string,
+  now: Date = new Date()
+): Promise<boolean> {
+  const normalized = normalizeIp(ip);
+  const windowStart = Math.floor(now.getTime() / 1000 / LOGIN_WINDOW_SECONDS) * LOGIN_WINDOW_SECONDS;
+  const row = await db
+    .prepare('SELECT count FROM auth_failures WHERE ip = ? AND window_start = ?')
+    .bind(normalized, windowStart)
+    .first<{ count: number }>();
+  return Number(row?.count ?? 0) >= LOGIN_MAX_FAILURES;
+}
+
+export async function recordLoginFailure(
+  db: D1Database,
+  ip: string,
+  now: Date = new Date()
+): Promise<number> {
+  const normalized = normalizeIp(ip);
+  const windowStart = Math.floor(now.getTime() / 1000 / LOGIN_WINDOW_SECONDS) * LOGIN_WINDOW_SECONDS;
+  const row = await db
+    .prepare(
+      'INSERT INTO auth_failures (ip, window_start, count) VALUES (?, ?, 1) ON CONFLICT(ip, window_start) DO UPDATE SET count = count + 1 RETURNING count'
+    )
+    .bind(normalized, windowStart)
+    .first<{ count: number }>();
+  return Number(row?.count ?? 1);
 }
 
 /**
