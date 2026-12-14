@@ -1,0 +1,1584 @@
+{
+  "id": "preset-astra-star",
+  "name": "아스트라",
+  "version": "2.0.0-astra63-nb3",
+  "sourceImageUrl": "/presets/astra-star/source.png",
+  "width": 864,
+  "height": 1152,
+  "createdWith": "astra-nb3",
+  "createdAt": 1797290537556,
+  "modelNote": "GPT-6.3 Astra 비전·연출 + Nano Banana 3 정밀 분해 (36개 RGBA 레이어)",
+  "astraAnalysis": "Astra 6.3은 별빛 홍채의 다층 반사광과 아호게·트윈테일·금빛 리본의 독립적인 지연 물리, 크롭 재킷의 자연스러운 호흡 변형을 중심으로 설계했습니다. · 은보라색 웨이브 트윈테일과 정수리의 아호게, 금색 리본, 청보라색 눈동자 및 높은 스탠드 칼라를 갖춘 좌우 대칭형 Live2D 캐릭터입니다.",
+  "choreographies": [
+    {
+      "id": "astra-starlight-greeting",
+      "title": "별빛 인사 ✨",
+      "descriptionKo": "아스트라가 살짝 고개를 숙여 우아하게 인사한 뒤 한쪽 눈을 찡긋하며 보석 눈에 환한 별빛을 띄웁니다.",
+      "durationMs": 3200,
+      "loop": false,
+      "authoredBy": "gpt-6.3-astra",
+      "keyframes": [
+        {
+          "t": 0,
+          "params": {
+            "angleX": 0,
+            "angleY": 0,
+            "angleZ": 0,
+            "bodyAngleX": 0,
+            "bodyAngleZ": 0,
+            "bodyPosY": 0,
+            "armL": 0,
+            "armR": 0,
+            "eyeLOpen": 1,
+            "eyeROpen": 1,
+            "eyeLSmile": 0,
+            "eyeRSmile": 0,
+            "eyeSparkle": 0.35,
+            "mouthOpenY": 0,
+            "mouthForm": 0.35,
+            "cheekBlush": 0.15,
+            "wind": 0
+          }
+        },
+        {
+          "t": 0.2,
+          "params": {
+            "angleY": -13,
+            "angleZ": 2,
+            "bodyPosY": -0.22,
+            "armL": 0.08,
+            "armR": 0.08,
+            "eyeLOpen": 0.08,
+            "eyeROpen": 0.08,
+            "eyeLSmile": 0.85,
+            "eyeRSmile": 0.85,
+            "eyeSparkle": 0.2,
+            "mouthForm": 0.68,
+            "cheekBlush": 0.32,
+            "wind": 0.28
+          },
+          "bounce": 0.65
+        },
+        {
+          "t": 0.4,
+          "params": {
+            "angleX": 7,
+            "angleY": 7,
+            "angleZ": -6,
+            "bodyAngleX": 3,
+            "bodyAngleZ": -2,
+            "bodyPosY": 0.18,
+            "armL": 0.15,
+            "armR": 0.4,
+            "eyeLOpen": 1.14,
+            "eyeROpen": 1.14,
+            "eyeLSmile": 0.15,
+            "eyeRSmile": 0.15,
+            "eyeSparkle": 0.92,
+            "mouthOpenY": 0.48,
+            "mouthForm": 0.85,
+            "cheekBlush": 0.42,
+            "wind": 0.95
+          },
+          "bounce": 1.12
+        },
+        {
+          "t": 0.58,
+          "params": {
+            "angleX": 9,
+            "angleY": 4,
+            "angleZ": -12,
+            "bodyAngleX": 4,
+            "bodyAngleZ": -4,
+            "bodyPosY": 0.1,
+            "armL": 0.08,
+            "armR": 0.5,
+            "eyeLOpen": 1.12,
+            "eyeROpen": 0,
+            "eyeLSmile": 0.28,
+            "eyeRSmile": 1,
+            "eyeSparkle": 1,
+            "mouthOpenY": 0.22,
+            "mouthForm": 1,
+            "cheekBlush": 0.62,
+            "wind": 0.72
+          },
+          "bounce": 1.05
+        },
+        {
+          "t": 0.78,
+          "params": {
+            "angleX": 2,
+            "angleY": 2,
+            "angleZ": 3,
+            "bodyAngleX": 1,
+            "bodyAngleZ": 1,
+            "bodyPosY": 0.04,
+            "armL": 0,
+            "armR": 0.12,
+            "eyeLOpen": 0.96,
+            "eyeROpen": 0.96,
+            "eyeLSmile": 0.45,
+            "eyeRSmile": 0.45,
+            "eyeSparkle": 0.75,
+            "mouthOpenY": 0.08,
+            "mouthForm": 0.76,
+            "cheekBlush": 0.38,
+            "wind": 0.35
+          },
+          "bounce": 0.82
+        },
+        {
+          "t": 1,
+          "params": {
+            "angleX": 0,
+            "angleY": 0,
+            "angleZ": 0,
+            "bodyAngleX": 0,
+            "bodyAngleZ": 0,
+            "bodyPosY": 0,
+            "armL": 0,
+            "armR": 0,
+            "eyeLOpen": 1,
+            "eyeROpen": 1,
+            "eyeLSmile": 0,
+            "eyeRSmile": 0,
+            "eyeSparkle": 0.35,
+            "mouthOpenY": 0,
+            "mouthForm": 0.35,
+            "cheekBlush": 0.15,
+            "wind": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra-constellation-discovery",
+      "title": "별자리 발견 🔭",
+      "descriptionKo": "시선을 따라 미지의 별자리를 탐색하다가 새로운 별을 발견한 순간 눈을 동그랗게 뜨고 트윈테일이 폴짝 흔들릴 만큼 기뻐합니다.",
+      "durationMs": 3800,
+      "loop": false,
+      "authoredBy": "gpt-6.3-astra",
+      "keyframes": [
+        {
+          "t": 0,
+          "params": {
+            "angleX": 0,
+            "angleY": 0,
+            "angleZ": 0,
+            "bodyAngleX": 0,
+            "bodyAngleZ": 0,
+            "bodyPosY": 0,
+            "armL": 0,
+            "armR": 0,
+            "eyeLOpen": 1,
+            "eyeROpen": 1,
+            "eyeBallX": 0,
+            "eyeBallY": 0,
+            "eyeSparkle": 0.35,
+            "browLY": 0,
+            "browRY": 0,
+            "mouthOpenY": 0,
+            "mouthForm": 0.35,
+            "mouthFunnel": 0,
+            "cheekBlush": 0.15,
+            "wind": 0
+          }
+        },
+        {
+          "t": 0.22,
+          "params": {
+            "angleX": -14,
+            "angleY": 8,
+            "angleZ": 7,
+            "bodyAngleX": -5,
+            "bodyAngleZ": 2,
+            "bodyPosY": -0.04,
+            "eyeLOpen": 0.92,
+            "eyeROpen": 0.92,
+            "eyeBallX": -0.65,
+            "eyeBallY": 0.52,
+            "eyeSparkle": 0.46,
+            "browLY": 0.28,
+            "browRY": 0.12,
+            "mouthOpenY": 0.08,
+            "mouthForm": 0.06,
+            "mouthFunnel": 0.22,
+            "wind": 0.32
+          },
+          "bounce": 0.62
+        },
+        {
+          "t": 0.4,
+          "params": {
+            "angleX": 12,
+            "angleY": 12,
+            "angleZ": -5,
+            "bodyAngleX": 4,
+            "bodyAngleZ": -2,
+            "bodyPosY": -0.1,
+            "eyeLOpen": 1.08,
+            "eyeROpen": 1.08,
+            "eyeBallX": 0.58,
+            "eyeBallY": 0.68,
+            "eyeSparkle": 0.7,
+            "browLY": 0.45,
+            "browRY": 0.45,
+            "mouthOpenY": 0.2,
+            "mouthForm": 0,
+            "mouthFunnel": 0.5,
+            "wind": 0.58
+          },
+          "bounce": 0.76
+        },
+        {
+          "t": 0.55,
+          "params": {
+            "angleX": 6,
+            "angleY": 16,
+            "angleZ": -3,
+            "bodyAngleX": 3,
+            "bodyAngleZ": -1,
+            "bodyPosY": 0.42,
+            "armL": 0.42,
+            "armR": 0.42,
+            "eyeLOpen": 1.25,
+            "eyeROpen": 1.25,
+            "eyeBallX": 0.28,
+            "eyeBallY": 0.42,
+            "eyeSparkle": 1,
+            "browLY": 0.85,
+            "browRY": 0.85,
+            "mouthOpenY": 0.72,
+            "mouthForm": 0.48,
+            "mouthFunnel": 0.32,
+            "cheekBlush": 0.52,
+            "wind": 1.55
+          },
+          "bounce": 1.2
+        },
+        {
+          "t": 0.76,
+          "params": {
+            "angleX": -3,
+            "angleY": 3,
+            "angleZ": 6,
+            "bodyAngleX": -1,
+            "bodyAngleZ": 2,
+            "bodyPosY": 0.12,
+            "armL": 0.18,
+            "armR": 0.18,
+            "eyeLOpen": 1.13,
+            "eyeROpen": 1.13,
+            "eyeBallX": 0,
+            "eyeBallY": 0,
+            "eyeSparkle": 0.96,
+            "browLY": 0.4,
+            "browRY": 0.4,
+            "mouthOpenY": 0.45,
+            "mouthForm": 0.95,
+            "mouthFunnel": 0,
+            "cheekBlush": 0.48,
+            "wind": 0.82
+          },
+          "bounce": 1.08
+        },
+        {
+          "t": 1,
+          "params": {
+            "angleX": 0,
+            "angleY": 0,
+            "angleZ": 0,
+            "bodyAngleX": 0,
+            "bodyAngleZ": 0,
+            "bodyPosY": 0,
+            "armL": 0,
+            "armR": 0,
+            "eyeLOpen": 1,
+            "eyeROpen": 1,
+            "eyeBallX": 0,
+            "eyeBallY": 0,
+            "eyeSparkle": 0.35,
+            "browLY": 0,
+            "browRY": 0,
+            "mouthOpenY": 0,
+            "mouthForm": 0.35,
+            "mouthFunnel": 0,
+            "cheekBlush": 0.15,
+            "wind": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra-moonlit-pout",
+      "title": "달빛 삐짐 🌙",
+      "descriptionKo": "아호게를 살랑이며 새침하게 고개를 돌리고 볼을 부풀리지만 이내 부끄러운 듯 눈웃음을 지으며 장난스럽게 풀어집니다.",
+      "durationMs": 3400,
+      "loop": false,
+      "authoredBy": "gpt-6.3-astra",
+      "keyframes": [
+        {
+          "t": 0,
+          "params": {
+            "angleX": 0,
+            "angleY": 0,
+            "angleZ": 0,
+            "bodyAngleX": 0,
+            "bodyAngleZ": 0,
+            "bodyPosY": 0,
+            "eyeLOpen": 1,
+            "eyeROpen": 1,
+            "eyeLSmile": 0,
+            "eyeRSmile": 0,
+            "eyeBallX": 0,
+            "eyeBallY": 0,
+            "eyeSparkle": 0.35,
+            "browLY": 0,
+            "browRY": 0,
+            "browLAngle": 0,
+            "browRAngle": 0,
+            "mouthOpenY": 0,
+            "mouthForm": 0.35,
+            "mouthPucker": 0,
+            "cheekPuff": 0,
+            "cheekBlush": 0.15,
+            "wind": 0
+          }
+        },
+        {
+          "t": 0.18,
+          "params": {
+            "angleX": -8,
+            "angleY": -4,
+            "angleZ": 4,
+            "bodyAngleX": -3,
+            "bodyAngleZ": 1,
+            "bodyPosY": -0.09,
+            "eyeLOpen": 0.78,
+            "eyeROpen": 0.78,
+            "eyeBallX": 0.3,
+            "eyeBallY": -0.15,
+            "eyeSparkle": 0.24,
+            "browLY": -0.18,
+            "browRY": -0.18,
+            "browLAngle": -0.28,
+            "browRAngle": -0.28,
+            "mouthForm": -0.38,
+            "mouthPucker": 0.32,
+            "cheekPuff": 0.28,
+            "cheekBlush": 0.32,
+            "wind": 0.36
+          },
+          "bounce": 0.85
+        },
+        {
+          "t": 0.36,
+          "params": {
+            "angleX": -20,
+            "angleY": 5,
+            "angleZ": 10,
+            "bodyAngleX": -7,
+            "bodyAngleZ": 4,
+            "bodyPosY": 0.06,
+            "eyeLOpen": 0.68,
+            "eyeROpen": 0.68,
+            "eyeBallX": 0.7,
+            "eyeBallY": 0.05,
+            "eyeSparkle": 0.28,
+            "browLY": -0.3,
+            "browRY": -0.3,
+            "browLAngle": -0.46,
+            "browRAngle": -0.46,
+            "mouthOpenY": 0,
+            "mouthForm": -0.72,
+            "mouthPucker": 0.86,
+            "cheekPuff": 1,
+            "cheekBlush": 0.68,
+            "wind": 1.1
+          },
+          "bounce": 1.15
+        },
+        {
+          "t": 0.57,
+          "params": {
+            "angleX": -15,
+            "angleY": -2,
+            "angleZ": 7,
+            "bodyAngleX": -5,
+            "bodyAngleZ": 2,
+            "bodyPosY": -0.05,
+            "eyeLOpen": 0.88,
+            "eyeROpen": 0.88,
+            "eyeBallX": 0.55,
+            "eyeBallY": 0,
+            "eyeSparkle": 0.52,
+            "browLY": 0.12,
+            "browRY": 0.12,
+            "browLAngle": -0.12,
+            "browRAngle": -0.12,
+            "mouthForm": -0.2,
+            "mouthPucker": 0.45,
+            "cheekPuff": 0.64,
+            "cheekBlush": 0.76,
+            "wind": 0.38
+          },
+          "bounce": 0.66
+        },
+        {
+          "t": 0.76,
+          "params": {
+            "angleX": 5,
+            "angleY": -5,
+            "angleZ": -9,
+            "bodyAngleX": 2,
+            "bodyAngleZ": -3,
+            "bodyPosY": 0.16,
+            "eyeLOpen": 0.03,
+            "eyeROpen": 0.03,
+            "eyeLSmile": 1,
+            "eyeRSmile": 1,
+            "eyeBallX": 0,
+            "eyeBallY": 0,
+            "eyeSparkle": 0.6,
+            "browLY": 0.25,
+            "browRY": 0.25,
+            "browLAngle": 0.12,
+            "browRAngle": 0.12,
+            "mouthOpenY": 0.32,
+            "mouthForm": 1,
+            "mouthPucker": 0,
+            "cheekPuff": 0,
+            "cheekBlush": 0.82,
+            "wind": 0.92
+          },
+          "bounce": 1.12
+        },
+        {
+          "t": 1,
+          "params": {
+            "angleX": 0,
+            "angleY": 0,
+            "angleZ": 0,
+            "bodyAngleX": 0,
+            "bodyAngleZ": 0,
+            "bodyPosY": 0,
+            "eyeLOpen": 1,
+            "eyeROpen": 1,
+            "eyeLSmile": 0,
+            "eyeRSmile": 0,
+            "eyeBallX": 0,
+            "eyeBallY": 0,
+            "eyeSparkle": 0.35,
+            "browLY": 0,
+            "browRY": 0,
+            "browLAngle": 0,
+            "browRAngle": 0,
+            "mouthOpenY": 0,
+            "mouthForm": 0.35,
+            "mouthPucker": 0,
+            "cheekPuff": 0,
+            "cheekBlush": 0.15,
+            "wind": 0
+          }
+        }
+      ]
+    }
+  ],
+  "landmarks": {
+    "headPivot": {
+      "x": 0.4994,
+      "y": 0.5143
+    },
+    "neckPivot": {
+      "x": 0.4994,
+      "y": 0.5547
+    },
+    "headCenter": {
+      "x": 0.4994,
+      "y": 0.3186
+    },
+    "faceRadius": {
+      "rx": 0.1615,
+      "ry": 0.1432
+    },
+    "eyeR": {
+      "x": 0.4057,
+      "y": 0.3707,
+      "w": 0.0961,
+      "h": 0.0538
+    },
+    "eyeL": {
+      "x": 0.5932,
+      "y": 0.3707,
+      "w": 0.0961,
+      "h": 0.0538
+    },
+    "nose": {
+      "x": 0.4994,
+      "y": 0.4253
+    },
+    "mouth": {
+      "x": 0.5,
+      "y": 0.4605,
+      "w": 0.0671,
+      "h": 0.012
+    },
+    "browR": {
+      "x": 0.4034,
+      "y": 0.3142,
+      "w": 0.0984
+    },
+    "browL": {
+      "x": 0.5955,
+      "y": 0.3142,
+      "w": 0.0984
+    },
+    "earR": {
+      "x": 0.3571,
+      "y": 0.4227
+    },
+    "earL": {
+      "x": 0.6418,
+      "y": 0.4227
+    },
+    "cheekR": {
+      "x": 0.4086,
+      "y": 0.4171
+    },
+    "cheekL": {
+      "x": 0.5903,
+      "y": 0.4171
+    },
+    "bustCenter": {
+      "x": 0.4994,
+      "y": 0.7934,
+      "w": 0.478,
+      "h": 0.2604
+    },
+    "hairRootR": {
+      "x": 0.2824,
+      "y": 0.2109
+    },
+    "hairRootL": {
+      "x": 0.7164,
+      "y": 0.2109
+    },
+    "bangsRoot": {
+      "x": 0.4988,
+      "y": 0.145
+    },
+    "hasLongBackHair": false
+  },
+  "parts": [
+    {
+      "id": "twin_tail_r",
+      "name": "오른쪽 묶음머리",
+      "role": "twin_tail_r",
+      "group": "hair",
+      "imageUrl": "/presets/astra-star/parts/twin_tail_r.png",
+      "zIndex": 14,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.42,
+      "pivot": {
+        "x": 0.2824,
+        "y": 0.2109
+      },
+      "bounds": {
+        "x": 13,
+        "y": 153,
+        "w": 284,
+        "h": 806
+      },
+      "meshCols": 12,
+      "meshRows": 20,
+      "physicsWeight": 1,
+      "followHead": 0.92,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the COMPLETE, SOLID twin-tail hair bundle and ribbon on the VIEWER'S LEFT half of the image. Reconstruct any strands hidden behind the shoulder or arm cleanly. Remove head, face, body, bangs, back hair, and right-side twin-tail completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "twin_tail_l",
+      "name": "왼쪽 묶음머리",
+      "role": "twin_tail_l",
+      "group": "hair",
+      "imageUrl": "/presets/astra-star/parts/twin_tail_l.png",
+      "zIndex": 15,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.42,
+      "pivot": {
+        "x": 0.7164,
+        "y": 0.2109
+      },
+      "bounds": {
+        "x": 567,
+        "y": 153,
+        "w": 284,
+        "h": 806
+      },
+      "meshCols": 12,
+      "meshRows": 20,
+      "physicsWeight": 1,
+      "followHead": 0.92,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the COMPLETE, SOLID twin-tail hair bundle and ribbon on the VIEWER'S RIGHT half of the image. Reconstruct any strands hidden behind the shoulder or arm cleanly. Remove head, face, body, bangs, back hair, and left-side twin-tail completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "body",
+      "name": "몸통과 의상",
+      "role": "body",
+      "group": "body",
+      "imageUrl": "/presets/astra-star/parts/body.png",
+      "zIndex": 20,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.1,
+      "pivot": {
+        "x": 0.4994,
+        "y": 0.5547
+      },
+      "bounds": {
+        "x": 72,
+        "y": 518,
+        "w": 720,
+        "h": 634
+      },
+      "meshCols": 16,
+      "meshRows": 24,
+      "physicsWeight": 0.35,
+      "followHead": 0.08,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the COMPLETE, 100% SOLID neck, collar, shoulders, jacket/outfit, arms, skirt, and torso. Remove head, face, ears, and ALL hair strands. Reconstruct fabric/skin cleanly behind removed hair. LIVE2D NECK-PLUG: Extend the neck cylinder cleanly upward by 25% into the hidden jaw area with a smooth rounded skin top. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "neck_shadow",
+      "name": "턱·목 동적 그림자",
+      "role": "neck_shadow",
+      "group": "body",
+      "imageUrl": "/presets/astra-star/parts/neck_shadow.png",
+      "zIndex": 22,
+      "visible": true,
+      "opacity": 0.9,
+      "depth": -0.06,
+      "pivot": {
+        "x": 0.4994,
+        "y": 0.5143
+      },
+      "bounds": {
+        "x": 386,
+        "y": 584,
+        "w": 91,
+        "h": 56
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 0.45,
+      "clipBy": "body",
+      "fullCanvas": false,
+      "source": "micro-split"
+    },
+    {
+      "id": "ear_r",
+      "name": "오른쪽 귀",
+      "role": "ear_r",
+      "group": "head",
+      "imageUrl": "/presets/astra-star/parts/ear_r.png",
+      "zIndex": 28,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.32,
+      "pivot": {
+        "x": 0.3571,
+        "y": 0.4227
+      },
+      "bounds": {
+        "x": 259,
+        "y": 409,
+        "w": 65,
+        "h": 135
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the single complete ear on the VIEWER'S LEFT side of the head, matching the exact painterly skin tone and shading of the input image. Remove face, hair, body, and opposite ear completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "ear_l",
+      "name": "왼쪽 귀",
+      "role": "ear_l",
+      "group": "head",
+      "imageUrl": "/presets/astra-star/parts/ear_l.png",
+      "zIndex": 29,
+      "visible": true,
+      "opacity": 1,
+      "depth": -0.32,
+      "pivot": {
+        "x": 0.6418,
+        "y": 0.4227
+      },
+      "bounds": {
+        "x": 539,
+        "y": 414,
+        "w": 62,
+        "h": 130
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the single complete ear on the VIEWER'S RIGHT side of the head, matching the exact painterly skin tone and shading of the input image. Remove face, hair, body, and opposite ear completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "head_base",
+      "name": "얼굴 기본",
+      "role": "head_base",
+      "group": "head",
+      "imageUrl": "/presets/astra-star/parts/head_base.png",
+      "zIndex": 35,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.05,
+      "pivot": {
+        "x": 0.4994,
+        "y": 0.5143
+      },
+      "bounds": {
+        "x": 271,
+        "y": 169,
+        "w": 322,
+        "h": 429
+      },
+      "meshCols": 16,
+      "meshRows": 16,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract the EARLESS, FEATURELESS oval head and face skin base from the input illustration while STRICTLY PRESERVING the exact original painterly skin complexion, warm rosy peach cheek blush, soft jaw/cheek shading, and delicate painterly jawline contour! Do NOT whiten, flatten, or cel-shade the face! Keep the exact cheek blush and painterly shading untouched; ONLY erase the eyes, eyelashes, eyebrows, nose, mouth, front bangs, ears, and neck below the chin, seamlessly inpainting the erased forehead/eye/mouth patches with matching painterly skin texture. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "nose",
+      "name": "코",
+      "role": "nose",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/nose.png",
+      "zIndex": 38,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.88,
+      "pivot": {
+        "x": 0.4994,
+        "y": 0.4253
+      },
+      "bounds": {
+        "x": 420,
+        "y": 467,
+        "w": 21,
+        "h": 31
+      },
+      "meshCols": 2,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the tiny delicate nose dot/line and micro shadow stroke itself (strictly 10-20 pixels wide, ZERO surrounding opaque cheek/skin patch!). Everything outside the tiny nose mark must be 100% transparent. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_r_sclera",
+      "name": "오른쪽 눈 흰자",
+      "role": "eye_r_sclera",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_r_sclera.png",
+      "zIndex": 42,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.72,
+      "pivot": {
+        "x": 0.4057,
+        "y": 0.3707
+      },
+      "bounds": {
+        "x": 311,
+        "y": 397,
+        "w": 83,
+        "h": 66
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Paint ONLY the COMPLETE, FULL-HEIGHT, PLUMP eye-white sclera fill shape for the single eye on the VIEWER'S LEFT half of the image. CRITICAL FULL-HEIGHT MASK RULE: The sclera must cover the ENTIRE vertical opening from the underside of the upper eyelash all the way down to the lower eyelid line (never a thin flat strip!), filled with luminous soft white + subtle cool-blue upper-lid cast shadow, with NO iris, NO pupil, NO eyelashes, NO skin, NO hair. This full eye opening acts as the Live2D stencil mask for the entire iris! EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_l_sclera",
+      "name": "왼쪽 눈 흰자",
+      "role": "eye_l_sclera",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_l_sclera.png",
+      "zIndex": 43,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.72,
+      "pivot": {
+        "x": 0.5932,
+        "y": 0.3707
+      },
+      "bounds": {
+        "x": 470,
+        "y": 397,
+        "w": 82,
+        "h": 65
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Paint ONLY the COMPLETE, FULL-HEIGHT, PLUMP eye-white sclera fill shape for the single eye on the VIEWER'S RIGHT half of the image. CRITICAL FULL-HEIGHT MASK RULE: The sclera must cover the ENTIRE vertical opening from the underside of the upper eyelash all the way down to the lower eyelid line (never a thin flat strip!), filled with luminous soft white + subtle cool-blue upper-lid cast shadow, with NO iris, NO pupil, NO eyelashes, NO skin, NO hair. This full eye opening acts as the Live2D stencil mask for the entire iris! EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_r_iris",
+      "name": "오른쪽 눈동자",
+      "role": "eye_r_iris",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_r_iris.png",
+      "zIndex": 44,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.74,
+      "pivot": {
+        "x": 0.4057,
+        "y": 0.3707
+      },
+      "bounds": {
+        "x": 328,
+        "y": 397,
+        "w": 58,
+        "h": 65
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "clipBy": "eye_r_sclera",
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the COMPLETE luminous jewel-like colored iris, pupil, and specular highlights of the single eye on the VIEWER'S LEFT half of the image (gently rounding out the hidden top rim of the iris behind the upper lash so downward gaze never clips flat). Remove white sclera, eyelashes, eyelid, skin, hair, and the other eye completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_l_iris",
+      "name": "왼쪽 눈동자",
+      "role": "eye_l_iris",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_l_iris.png",
+      "zIndex": 45,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.74,
+      "pivot": {
+        "x": 0.5932,
+        "y": 0.3707
+      },
+      "bounds": {
+        "x": 477,
+        "y": 397,
+        "w": 59,
+        "h": 65
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "clipBy": "eye_l_sclera",
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the COMPLETE luminous jewel-like colored iris, pupil, and specular highlights of the single eye on the VIEWER'S RIGHT half of the image (gently rounding out the hidden top rim of the iris behind the upper lash so downward gaze never clips flat). Remove white sclera, eyelashes, eyelid, skin, hair, and the other eye completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_r_highlight_sub",
+      "name": "오른쪽 눈 보조 하이라이트",
+      "role": "eye_r_highlight_sub",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_r_highlight_sub.png",
+      "zIndex": 46,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.75,
+      "pivot": {
+        "x": 0.4057,
+        "y": 0.3707
+      },
+      "bounds": {
+        "x": 328,
+        "y": 397,
+        "w": 58,
+        "h": 65
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "clipBy": "eye_r_sclera",
+      "fullCanvas": false,
+      "source": "micro-split"
+    },
+    {
+      "id": "eye_l_highlight_sub",
+      "name": "왼쪽 눈 보조 하이라이트",
+      "role": "eye_l_highlight_sub",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_l_highlight_sub.png",
+      "zIndex": 47,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.75,
+      "pivot": {
+        "x": 0.5932,
+        "y": 0.3707
+      },
+      "bounds": {
+        "x": 477,
+        "y": 397,
+        "w": 59,
+        "h": 65
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "clipBy": "eye_l_sclera",
+      "fullCanvas": false,
+      "source": "micro-split"
+    },
+    {
+      "id": "eye_r_highlight_main",
+      "name": "오른쪽 눈 주 하이라이트",
+      "role": "eye_r_highlight_main",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_r_highlight_main.png",
+      "zIndex": 48,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.4057,
+        "y": 0.3707
+      },
+      "bounds": {
+        "x": 328,
+        "y": 397,
+        "w": 58,
+        "h": 65
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "clipBy": "eye_r_sclera",
+      "fullCanvas": false,
+      "source": "micro-split"
+    },
+    {
+      "id": "eye_l_highlight_main",
+      "name": "왼쪽 눈 주 하이라이트",
+      "role": "eye_l_highlight_main",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_l_highlight_main.png",
+      "zIndex": 49,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5932,
+        "y": 0.3707
+      },
+      "bounds": {
+        "x": 477,
+        "y": 397,
+        "w": 59,
+        "h": 65
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "clipBy": "eye_l_sclera",
+      "fullCanvas": false,
+      "source": "micro-split"
+    },
+    {
+      "id": "eye_r_lashes_lower",
+      "name": "오른쪽 아랫속눈썹",
+      "role": "eye_r_lashes_lower",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_r_lashes_lower.png",
+      "zIndex": 50,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.73,
+      "pivot": {
+        "x": 0.4057,
+        "y": 0.39491
+      },
+      "bounds": {
+        "x": 322,
+        "y": 448,
+        "w": 58,
+        "h": 18
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the delicate lower eyelash line and tiny lower lash hairs underneath the single eye on the VIEWER'S LEFT half of the image. STRICT EXCLUSION: Do NOT include the upper eyelash, do NOT include the double-eyelid crease, do NOT include the eyebrow, sclera, iris, or skin. ONLY the thin lower eyelid line! EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_l_lashes_lower",
+      "name": "왼쪽 아랫속눈썹",
+      "role": "eye_l_lashes_lower",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_l_lashes_lower.png",
+      "zIndex": 51,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.73,
+      "pivot": {
+        "x": 0.5932,
+        "y": 0.39491
+      },
+      "bounds": {
+        "x": 483,
+        "y": 447,
+        "w": 60,
+        "h": 17
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the delicate lower eyelash line and tiny lower lash hairs underneath the single eye on the VIEWER'S RIGHT half of the image. STRICT EXCLUSION: Do NOT include the upper eyelash, do NOT include the double-eyelid crease, do NOT include the eyebrow, sclera, iris, or skin. ONLY the thin lower eyelid line! EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_r_lashes_upper",
+      "name": "오른쪽 윗속눈썹",
+      "role": "eye_r_lashes_upper",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_r_lashes_upper.png",
+      "zIndex": 52,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.75,
+      "pivot": {
+        "x": 0.4057,
+        "y": 0.35724999999999996
+      },
+      "bounds": {
+        "x": 287,
+        "y": 385,
+        "w": 111,
+        "h": 66
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the lush UPPER eyelash arch and outer wing lashes of the single eye on the VIEWER'S LEFT half of the image (preserving exact painterly lash feathering and warm-dark pigment). CRITICAL STRICT EXCLUSION: Do NOT include the lower eyelash line, do NOT include the eyebrow, do NOT include the sclera or iris, and do NOT include the detached upper eyelid crease line. Strictly ONLY the upper eyelash arch! EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_l_lashes_upper",
+      "name": "왼쪽 윗속눈썹",
+      "role": "eye_l_lashes_upper",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_l_lashes_upper.png",
+      "zIndex": 53,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.75,
+      "pivot": {
+        "x": 0.5932,
+        "y": 0.35724999999999996
+      },
+      "bounds": {
+        "x": 465,
+        "y": 385,
+        "w": 111,
+        "h": 66
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the lush UPPER eyelash arch and outer wing lashes of the single eye on the VIEWER'S RIGHT half of the image (preserving exact painterly lash feathering and warm-dark pigment). CRITICAL STRICT EXCLUSION: Do NOT include the lower eyelash line, do NOT include the eyebrow, do NOT include the sclera or iris, and do NOT include the detached upper eyelid crease line. Strictly ONLY the upper eyelash arch! EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_r_crease",
+      "name": "오른쪽 쌍꺼풀",
+      "role": "eye_r_crease",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_r_crease.png",
+      "zIndex": 54,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.74,
+      "pivot": {
+        "x": 0.4057,
+        "y": 0.342724
+      },
+      "bounds": {
+        "x": 314,
+        "y": 381,
+        "w": 83,
+        "h": 26
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the thin delicate double-eyelid fold line directly above the upper eyelash of the single eye on the VIEWER'S LEFT half of the image. Remove eyebrow, upper lashes, lower lashes, sclera, iris, skin, and hair completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_l_crease",
+      "name": "왼쪽 쌍꺼풀",
+      "role": "eye_l_crease",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_l_crease.png",
+      "zIndex": 55,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.74,
+      "pivot": {
+        "x": 0.5932,
+        "y": 0.342724
+      },
+      "bounds": {
+        "x": 468,
+        "y": 381,
+        "w": 59,
+        "h": 25
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the thin delicate double-eyelid fold line directly above the upper eyelash of the single eye on the VIEWER'S RIGHT half of the image. Remove eyebrow, upper lashes, lower lashes, sclera, iris, skin, and hair completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_r_closed",
+      "name": "오른쪽 감은 눈",
+      "role": "eye_r_closed",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_r_closed.png",
+      "zIndex": 56,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.74,
+      "pivot": {
+        "x": 0.4057,
+        "y": 0.38415
+      },
+      "bounds": {
+        "x": 292,
+        "y": 422,
+        "w": 107,
+        "h": 37
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Generate ONLY a graceful, cleanly closed anime/painterly eyelash curve for the single eye on the VIEWER'S LEFT half of the image, positioned along the lower-mid eyelid line where upper and lower lashes meet, matching the EXACT lash color, thickness, feathery outer tips, and painterly brushwork of the character's open upper lashes. Remove everything else completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "eye_l_closed",
+      "name": "왼쪽 감은 눈",
+      "role": "eye_l_closed",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/eye_l_closed.png",
+      "zIndex": 57,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.74,
+      "pivot": {
+        "x": 0.5932,
+        "y": 0.38415
+      },
+      "bounds": {
+        "x": 465,
+        "y": 383,
+        "w": 111,
+        "h": 49
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Generate ONLY a graceful, cleanly closed anime/painterly eyelash curve for the single eye on the VIEWER'S RIGHT half of the image (strictly symmetrical mirror match in color, thickness, and brushwork to the left-side eye's lashes), positioned along the lower-mid eyelid line where upper and lower lashes meet. Remove everything else completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "입 안쪽",
+      "role": "mouth_cavity",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/mouth_cavity.png",
+      "zIndex": 60,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.4605
+      },
+      "bounds": {
+        "x": 393,
+        "y": 511,
+        "w": 77,
+        "h": 51
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Generate ONLY a natural, softly painted open speaking \"A\" vowel mouth matching the EXACT horizontal width, gentle smiling corner curve, and soft coral-peach painterly lip color of the character's original closed mouth: soft warm-coral lip border (NOT harsh thick black outlines), deep warm-rose inner mouth cavity, a clean crisp pearly-white upper teeth band along the top rim, and a soft warm-pink tongue below. Positioned at the EXACT mouth coordinates of the input illustration. Everything else must be completely transparent. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "혀",
+      "role": "mouth_tongue",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/mouth_tongue.png",
+      "zIndex": 61,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.4605
+      },
+      "bounds": {
+        "x": 393,
+        "y": 511,
+        "w": 77,
+        "h": 51
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "clipBy": "mouth_cavity",
+      "fullCanvas": false,
+      "source": "micro-split"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "윗니",
+      "role": "mouth_teeth",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/mouth_teeth.png",
+      "zIndex": 62,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.4605
+      },
+      "bounds": {
+        "x": 393,
+        "y": 511,
+        "w": 77,
+        "h": 51
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "clipBy": "mouth_cavity",
+      "fullCanvas": false,
+      "source": "micro-split"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "벌린 입술선",
+      "role": "mouth_lip_open",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/mouth_lip_open.png",
+      "zIndex": 63,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.4605
+      },
+      "bounds": {
+        "x": 393,
+        "y": 511,
+        "w": 77,
+        "h": 51
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "micro-split"
+    },
+    {
+      "id": "mouth_pout",
+      "name": "오므린 입",
+      "role": "mouth_pout",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/mouth_pout.png",
+      "zIndex": 64,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.77,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.4605
+      },
+      "bounds": {
+        "x": 406,
+        "y": 506,
+        "w": 52,
+        "h": 57
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Generate ONLY a delicate, small softly painted \"O\" / \"U\" rounded speaking mouth in the EXACT SAME warm coral-peach painterly lip shading and brushwork as the character's original mouth (soft glossy coral-pink rounded lips framing a small warm-rose oral opening — NOT a flat cartoon circle!). Positioned at the exact mouth coordinates of the input illustration. Remove everything else completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "mouth_closed",
+      "name": "다문 입",
+      "role": "mouth_closed",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/mouth_closed.png",
+      "zIndex": 65,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.4605
+      },
+      "bounds": {
+        "x": 398,
+        "y": 520,
+        "w": 68,
+        "h": 27
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the character's exact closed smiling mouth line and delicate glossy coral-peach lip shading from the input illustration (with crisp transparent edges fading smoothly into transparency, ZERO opaque skin rectangle). Remove all surrounding face skin, nose, eyes, hair, and body completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "brow_r",
+      "name": "오른쪽 눈썹",
+      "role": "brow_r",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/brow_r.png",
+      "zIndex": 68,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.4034,
+        "y": 0.3142
+      },
+      "bounds": {
+        "x": 294,
+        "y": 348,
+        "w": 102,
+        "h": 31
+      },
+      "meshCols": 8,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the single complete unbroken eyebrow on the VIEWER'S LEFT half of the face (reconstructing any section behind bangs cleanly in the exact painterly stroke weight and color). Remove skin, eyes, eyelashes, hair, and opposite eyebrow completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "brow_l",
+      "name": "왼쪽 눈썹",
+      "role": "brow_l",
+      "group": "face",
+      "imageUrl": "/presets/astra-star/parts/brow_l.png",
+      "zIndex": 69,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.76,
+      "pivot": {
+        "x": 0.5955,
+        "y": 0.3142
+      },
+      "bounds": {
+        "x": 468,
+        "y": 348,
+        "w": 102,
+        "h": 31
+      },
+      "meshCols": 8,
+      "meshRows": 2,
+      "physicsWeight": 0,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the single complete unbroken eyebrow on the VIEWER'S RIGHT half of the face (reconstructing any section behind bangs cleanly in the exact painterly stroke weight and color). Remove skin, eyes, eyelashes, hair, and opposite eyebrow completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. AMODAL SOLID COMPLETION: Reconstruct occluded interior areas hidden behind overlapping layers so there are ZERO hollow cutouts or gaps during Live2D motion. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "hair_side_r",
+      "name": "오른쪽 옆머리",
+      "role": "hair_side_r",
+      "group": "hair",
+      "imageUrl": "/presets/astra-star/parts/hair_side_r.png",
+      "zIndex": 72,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.8,
+      "pivot": {
+        "x": 0.34597500000000003,
+        "y": 0.185
+      },
+      "bounds": {
+        "x": 246,
+        "y": 290,
+        "w": 126,
+        "h": 367
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "physicsWeight": 0.85,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the exact visible face-framing cheek side hair locks on the VIEWER'S LEFT side of the face (do NOT thicken or extend strands over the eye or cheek). Remove center bangs, back hair, twin-tails, face, body, and opposite right-side locks completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "hair_side_l",
+      "name": "왼쪽 옆머리",
+      "role": "hair_side_l",
+      "group": "hair",
+      "imageUrl": "/presets/astra-star/parts/hair_side_l.png",
+      "zIndex": 73,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.8,
+      "pivot": {
+        "x": 0.652825,
+        "y": 0.185
+      },
+      "bounds": {
+        "x": 492,
+        "y": 323,
+        "w": 125,
+        "h": 334
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "physicsWeight": 0.85,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the exact visible face-framing cheek side hair locks on the VIEWER'S RIGHT side of the face (do NOT thicken or extend strands over the eye or cheek). Remove center bangs, back hair, twin-tails, face, body, and opposite left-side locks completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "front_hair",
+      "name": "앞머리",
+      "role": "front_hair",
+      "group": "hair",
+      "imageUrl": "/presets/astra-star/parts/front_hair.png",
+      "zIndex": 76,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.88,
+      "pivot": {
+        "x": 0.4988,
+        "y": 0.145
+      },
+      "bounds": {
+        "x": 232,
+        "y": 132,
+        "w": 400,
+        "h": 368
+      },
+      "meshCols": 14,
+      "meshRows": 12,
+      "physicsWeight": 0.55,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the EXACT visible center front bangs and upper crown scalp hair from the input illustration (excluding long cheek side-locks, back hair, twin-tails, and top ahoge cowlick). CRITICAL OPEN-GAP RULE: Do NOT lengthen, thicken, widen, or invent any extra hair strands covering the eyes, eyebrows, nose, or cheeks — preserve every open gap between bangs strands EXACTLY as in the input image. Remove face, eyes, eyebrows, mouth, body, and back hair completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    },
+    {
+      "id": "ahoge",
+      "name": "바보털(포인트 헤어)",
+      "role": "ahoge",
+      "group": "hair",
+      "imageUrl": "/presets/astra-star/parts/ahoge.png",
+      "zIndex": 78,
+      "visible": true,
+      "opacity": 1,
+      "depth": 0.9,
+      "pivot": {
+        "x": 0.4994,
+        "y": 0.11499999999999999
+      },
+      "bounds": {
+        "x": 381,
+        "y": 47,
+        "w": 122,
+        "h": 125
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "physicsWeight": 1,
+      "followHead": 1,
+      "fullCanvas": false,
+      "source": "nano-banana-3",
+      "promptHint": "Extract ONLY the stray curved top cowlick / ahoge hair strand rising from the very top crown of the head. Remove all other hair, head, face, and body completely. EXACT ART-STYLE & RENDERING LOCK: Strictly preserve the EXACT painterly brushwork, shading softness, color saturation, warm/cool lighting, line weight, and illustration texture of the input artwork — NEVER downgrade painterly/semi-realistic artwork into flat cel-shaded anime. STRICT PIXEL REGISTRATION: Keep every pixel of this part at its EXACT original full-canvas coordinates, scale, and framing. Never crop, never recenter, never zoom, never shift. Output on a transparent background with crisp anti-aliased edges and zero halo."
+    }
+  ]
+}

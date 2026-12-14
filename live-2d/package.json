@@ -1,0 +1,41 @@
+{
+  "name": "nano-2d-studio",
+  "version": "1.0.0",
+  "description": "Nano2D Studio - AI Live2D Character Generation with Nano Banana 3 & GPT-6.3 Astra, Interactive 2D Bone Editor & PSD/GIF Export",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c magenta,cyan \"tsx watch server/index.ts\" \"vite\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.worker.json",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "start": "tsx server/index.ts",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "ag-psd": "^28.1.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "gifenc": "^1.0.3",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "live-2d",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  // Korean traffic can land in HKG where Gemini API is restricted; run near Seoul.
+  "placement": { "mode": "targeted", "region": "aws:ap-northeast-2" },
+  "routes": [{ "pattern": "live2d.zowoo.uk", "custom_domain": true }],
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  }
+}
