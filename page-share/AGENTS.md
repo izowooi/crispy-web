@@ -80,6 +80,11 @@ layout.tsx (non-async, Edge)
 - FOUC 방지: `layout.tsx` `<head>`에 인라인 `<script>`로 렌더 전에 `dark` 클래스 적용.
 - `ThemeToggle` 컴포넌트: `"use client"`, localStorage + `document.documentElement.classList.toggle('dark')`.
 
+## 목록 화면 (`/`)
+
+- 행마다 링크 복사 버튼(`CopyLinkButton`)이 있다. R2 URL이 아니라 `{현재 origin}/archive/{id}`를 복사해 비공개 아카이브도 게이트를 거치게 한다.
+- `sm` 미만에서는 크기·저장일 열을 숨기고 제목 아래 한 줄로 보여준다. 열을 추가할 때 좁은 화면에서 표가 넘치지 않는지 확인한다(넘치면 표 래퍼의 `overflow-x-auto`로 가로 스크롤).
+
 ## 관리자(Admin) 인증
 
 - `ADMIN_PASSWORD` 환경변수(서버 전용, NEXT_PUBLIC_ 절대 금지).
@@ -156,6 +161,7 @@ src/
 │   ├── admin-bar.tsx                  # isAdmin prop 받아 UI만 담당
 │   ├── admin-bar-wrapper.tsx          # "use client", /api/admin/status fetch
 │   ├── archive-row-actions.tsx        # 삭제·비공개 토글
+│   ├── copy-link-button.tsx           # 목록 행의 링크 복사 (`{origin}/archive/{id}`), 누구에게나 노출
 │   └── theme-toggle.tsx               # 라이트/다크 전환 버튼
 ├── lib/
 │   ├── admin.ts                       # isAdminSession / isAdminRequest
