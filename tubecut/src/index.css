@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f4f5f6;
+  --panel: #ffffff;
+  --ink: #16181b;
+  --muted: #5c636b;
+  --line: #d9dde1;
+  --control: #8a929a;
+  --sunken: #e9ecee;
+  --mark: #ffd60a;
+  --danger: #b42318;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #111315;
+  --panel: #1a1d20;
+  --ink: #eef0f2;
+  --muted: #a0a7ae;
+  --line: #30353a;
+  --control: #6f7880;
+  --sunken: #25292d;
+  --danger: #ff8a7d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-sunken: var(--sunken);
+  --color-mark: var(--mark);
+  --color-danger: var(--danger);
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-control/60 bg-panel px-3 text-sm font-medium transition-colors hover:bg-sunken disabled:opacity-45;
+  }
+  .btn-mark {
+    @apply inline-flex min-h-12 items-center justify-center rounded-md bg-mark px-5 font-semibold text-[#16181b] transition hover:brightness-95 disabled:bg-sunken disabled:text-muted;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-md border border-control bg-panel px-3 text-base placeholder:text-muted;
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.venv/
+work/
+.env*
+*.key
+*.pem
+*.log
