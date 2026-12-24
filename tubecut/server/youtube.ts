@@ -29,14 +29,14 @@ const MESSAGES: [RegExp, string][] = [
   [/premieres in|live event will begin/i, '아직 공개되지 않은 영상입니다.'],
   [/not a bot|too many requests|HTTP Error 429/i, '유튜브가 요청을 잠시 막았습니다. 몇 분 뒤 다시 시도하세요.'],
   [/drm/i, 'DRM으로 보호된 영상이라 받을 수 없습니다.'],
-  [/video unavailable|removed|terminated|does not exist/i, '삭제됐거나 존재하지 않는 영상입니다.'],
+  [/video (is )?unavailable|removed|terminated|does not exist/i, '삭제됐거나 존재하지 않는 영상입니다.'],
 ];
 
 export function explain(stderr: string): UserError {
   const hit = MESSAGES.find(([pattern]) => pattern.test(stderr));
   return hit
     ? new UserError(hit[1], 422)
-    : new UserError('유튜브에서 영상 정보를 가져오지 못했습니다. 잠시 뒤 다시 시도하세요.', 502);
+    : new UserError('유튜브에서 영상 정보를 가져오지 못했습니다. 잠시 뒤 다시 시도하세요.', 503);
 }
 
 async function extract(id: string): Promise<RawInfo> {

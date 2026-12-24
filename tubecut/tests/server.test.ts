@@ -183,5 +183,6 @@ test('작은 부품들', () => {
   assert.equal(clipFilename('///', 0, 61.5, 'mp3'), 'clip [0m00s-1m01.5s].mp3');
   assert.equal(clipFilename('a', 3723, 3724, 'mp4'), 'a [1h02m03s-1h02m04s].mp4');
   assert.match(explain('ERROR: Private video. Sign in').message, /비공개/);
-  assert.equal(explain('boom').status, 502);
+  assert.equal(explain('boom').status, 503);
+  assert.match(explain('ERROR: [youtube] AAAAAAAAAAA: This video is unavailable').message, /존재하지 않는/);
 });
