@@ -274,7 +274,7 @@ export function App() {
 
         <JobList jobs={jobs} onRemove={(jobId) => void remove(jobId)} />
 
-        <p className="mt-12 text-sm text-muted">내가 올린 영상이나 저장이 허용된 영상만 받으세요. 만든 파일은 6시간 뒤 서버에서 지워집니다.</p>
+        <p className="mt-12 text-sm text-muted">만든 파일은 6시간 뒤 서버에서 지워집니다.</p>
       </main>
     </div>
   );
