@@ -63,14 +63,22 @@ TELEMETRY.json에 최근 7일의 실제 사용 통계, 그 전 주 통계, 기�
 
 마지막 답은 한국어 Markdown 보고서로만 쓴다: "한 줄 결론", "지표"(표), "찾은 문제와 근거", "고친 것과 테스트 결과", "사람이 결정할 것". 근거가 없는 추측은 추측이라고 적어라.`;
 
+/** 입력에 누구나 쓴 글이 섞이므로 셸만 남긴다. MCP·플러그인·브라우저·검색은 샌드박스 밖에서 돌아 네트워크 차단이 통하지 않는다. */
+const OUTSIDE_SANDBOX = ['plugins', 'remote_plugin', 'apps', 'hooks', 'computer_use', 'browser_use', 'browser_use_external', 'in_app_browser', 'image_generation', 'skill_search', 'multi_agent'];
+
+export function codexArgs(): string[] {
+  return [
+    'exec', '--ignore-user-config', '--ignore-rules', '--ephemeral', '--skip-git-repo-check', '--sandbox', 'workspace-write',
+    '-c', 'approval_policy="never"', '-c', 'sandbox_workspace_write.network_access=false', '-c', 'web_search="disabled"', '-c', 'mcp_servers={}',
+    ...OUTSIDE_SANDBOX.flatMap((name) => ['--disable', name]),
+  ];
+}
+
 function runCodex(cwd: string, lastMessage: string): Promise<void> {
   const local = join(homedir(), '.local', 'bin');
   const bin = existsSync(join(local, 'codex')) ? join(local, 'codex') : 'codex';
   return new Promise((resolve, reject) => {
-    const child = spawn(bin, [
-      'exec', '--skip-git-repo-check', '--sandbox', 'workspace-write', '-c', 'approval_policy="never"',
-      '-c', 'sandbox_workspace_write.network_access=false', '-C', cwd, '--output-last-message', lastMessage, '-',
-    ], {
+    const child = spawn(bin, [...codexArgs(), '-C', cwd, '--output-last-message', lastMessage, '-'], {
       // 서버의 비밀값이 넘어가지 않게 필요한 환경 변수만 준다.
       env: { HOME: homedir(), PATH: `${dirname(process.execPath)}:${local}:/opt/homebrew/bin:/usr/bin:/bin`, LANG: 'ko_KR.UTF-8', NODE_NO_WARNINGS: '1' },
       stdio: ['pipe', 'ignore', 'pipe'],

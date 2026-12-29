@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { summarize, percentile, type Summary } from '../ops/aggregate.ts';
+import { codexArgs } from '../ops/improve.ts';
 import { dueJobs, lastSlot } from '../ops/schedule.ts';
 import { tune, type TuningChange } from '../ops/tune.ts';
 import { openDb } from '../server/db.ts';
@@ -86,4 +87,11 @@ test('예정 시각(KST)과 놓친 작업', () => {
   assert.deepEqual(dueJobs(tuesday9 - 60_000, last), []);
   assert.deepEqual(dueJobs(tuesday9 + 60_000, last), ['weekly']);
   assert.deepEqual(dueJobs(tuesday9 + 60_000, { ...last, weekly: tuesday9 + 1 }), []);
+});
+
+test('AI 작업은 샌드박스 밖 도구와 네트워크 없이 뜬다', () => {
+  const args = codexArgs().join(' ');
+  for (const part of ['--ignore-user-config', 'workspace-write', 'network_access=false', 'web_search="disabled"', 'mcp_servers={}', '--disable plugins', '--disable apps', '--disable computer_use', '--disable browser_use_external']) {
+    assert.ok(args.includes(part), part);
+  }
 });

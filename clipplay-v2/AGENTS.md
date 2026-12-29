@@ -45,7 +45,7 @@ npm run build && npm run test:e2e   # WebKit(아이폰)과 설치된 Chrome(갤�
 - 화면은 같은 내용을 두 곳에 보낸다. Firebase Crashlytics·Performance는 사람이 콘솔에서 보는 용도, `/api/t` → SQLite `events`는 자동 분석용이다. m4-mini에는 Firebase 인증을 두지 않는다.
 - 메모리 부족으로 탭이 죽으면 아무 이벤트도 오지 않는다. 화면이 켜진 동안 저장소에 표시를 남기고 다음 방문에서 남은 표시를 `suspected_crash`로 보고한다(`src/lib/telemetry.ts`).
 - 자동으로 바뀌는 것은 `shared/tuning.ts`의 네 값뿐이다. 기기군마다 시청 30회·방문 5회가 쌓여야 판단하고, 한 번에 하나만 바꾸고, 나빠지면 되돌린다(`ops/tune.ts`).
-- **AI가 만든 코드는 자동으로 배포하지 않는다.** `/api/t`는 누구나 쓸 수 있어 오류 문구에 지시문을 심을 수 있다. codex는 네트워크를 끈 샌드박스에서 소스 사본만 고치고 `insights/<날짜>/{report.md,patch.diff}`를 남긴다. 사람이 읽고 `./scripts/apply-improvement.sh <날짜>`로 적용한다.
+- **AI가 만든 코드는 자동으로 배포하지 않는다.** `/api/t`는 누구나 쓸 수 있어 오류 문구에 지시문을 심을 수 있다. codex는 네트워크를 끈 샌드박스에서 소스 사본만 고치고(개인 설정의 MCP·플러그인은 샌드박스 밖에서 돌므로 `codexArgs()`에서 모두 끈다) `insights/<날짜>/{report.md,patch.diff}`를 남긴다. 사람이 읽고 `./scripts/apply-improvement.sh <날짜>`로 적용한다.
 - 결과는 화면의 더보기 → 올리기와 편집 → 통계에서 본다. 지금 돌리려면 m4-mini에서 `node ops/index.ts daily` 또는 `weekly`.
 
 ## 배포
