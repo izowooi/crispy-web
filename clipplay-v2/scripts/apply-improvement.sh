@@ -11,11 +11,13 @@ dir="${CLIP_REMOTE_DATA:-/Volumes/sn850x/clipplay-v2-data}/insights/$date"
 patch=$(mktemp)
 trap 'rm -f "$patch"' EXIT
 ssh -o BatchMode=yes m4-mini "cat '$dir/report.md'"
+if ! ssh -o BatchMode=yes m4-mini "test -s '$dir/patch.diff'"; then echo; echo "이번에는 수정안이 없습니다. 보고서만 있습니다."; exit 0; fi
 ssh -o BatchMode=yes m4-mini "cat '$dir/patch.diff'" > "$patch"
+git apply --check "$patch"
 echo; echo "---- 바뀌는 파일 ----"; git apply --stat "$patch"
 read -q "?수정안을 적용할까요? 코드를 먼저 읽어 보세요: ssh m4-mini cat $dir/patch.diff (y/N) " || { echo; exit 0; }
 echo
-git apply --directory="$(git rev-parse --show-prefix)" "$patch"
+git apply "$patch"
 npm run typecheck && npm test
 git status --short -- .
 echo "확인한 뒤 커밋·push하고 ./scripts/deploy.sh 를 실행하세요. 되돌리려면 git restore . 입니다."
