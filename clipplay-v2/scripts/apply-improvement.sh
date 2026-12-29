@@ -20,4 +20,4 @@ echo
 git apply "$patch"
 npm run typecheck && npm test
 git status --short -- .
-echo "확인한 뒤 커밋·push하고 ./scripts/deploy.sh 를 실행하세요. 되돌리려면 git restore . 입니다."
+echo "확인한 뒤 커밋·push하고 ./scripts/deploy.sh 를 실행하세요. 되돌리려면 git restore . 을 하고 새로 생긴 파일은 지우세요."
