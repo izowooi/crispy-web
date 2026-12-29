@@ -58,6 +58,7 @@ L3 열이 `O`인 폴더는 자체 `AGENTS.md`가 있으니 그것을 먼저 읽�
 |---|---|---|---|---|
 | `photokeep` | PhotoKeep — 가족 사진 비공개 갤러리 | Next.js 16, Pages + R2 | `photokeep.pages.dev` | O |
 | `clipplay` | ClipPlay — 가족용 세로형 동영상 스트리밍 | Next.js 16, Pages + R2 | `clipplay.pages.dev` | O |
+| `clipplay-v2` | ClipPlay v2 — 가족용 세로 동영상 피드, 이용 통계로 스스로 개선. 확인 뒤 `clipplay`를 대신한다 | Vite + Node(Hono) + SQLite·ffmpeg, m4-mini(Tunnel) | `clip.zowoo.uk` | O |
 | `tubecut` | TubeCut — 유튜브 구간 다운로드 | Vite + Node(Hono) + yt-dlp·ffmpeg, m4-mini(Tunnel) | `cut.zowoo.uk` | O |
 | `podplay` | Podplay — AI 기술 문서 팟캐스트 | Next.js 16, Pages + R2 | `podplay.pages.dev` | - |
 | `page-share` | PageKeep — 웹 페이지 아카이브 뷰어 | Next.js 15, Pages(next-on-pages) + R2 | `page.zowoo.uk` | O |
@@ -116,7 +117,7 @@ L3 열이 `O`인 폴더는 자체 `AGENTS.md`가 있으니 그것을 먼저 읽�
 
 ## TDD와 검증 기준
 
-- 테스트 프레임워크는 앱마다 다릅니다. `package.json`에 `test` 스크립트가 있는 앱: `snapmany`, `curry-shot`, `anime-game-real`, `redraw`, `photokeep`, `clipplay`, `podplay`, `page-share`, `page-share-ext`, `mailbox-viewer`, `menu`, `big-five`, `poll`, `chess`, `five-in-row`, `infinite-merge`, `dream-girl`, `snowcraft`, `volley-ball`, `tubecut`. 대부분 Vitest입니다.
+- 테스트 프레임워크는 앱마다 다릅니다. `package.json`에 `test` 스크립트가 있는 앱: `snapmany`, `curry-shot`, `anime-game-real`, `redraw`, `photokeep`, `clipplay`, `podplay`, `page-share`, `page-share-ext`, `mailbox-viewer`, `menu`, `big-five`, `poll`, `chess`, `five-in-row`, `infinite-merge`, `dream-girl`, `snowcraft`, `volley-ball`, `tubecut`, `clipplay-v2`. 대부분 Vitest입니다.
 - 테스트가 없는 앱이라도 위험한 로직은 테스트 가능한 단위로 분리하고, 가능하면 Vitest/Testing Library 패턴을 도입합니다.
 - 단순 UI 문구나 README 수정만으로 전체 빌드가 과도하면 최소 검증을 선택할 수 있지만, 코드 변경에는 빌드를 기본 게이트로 봅니다.
 - Cloudflare 배포 대상 앱은 `npm run build`만으로 충분하지 않을 수 있습니다. `pages:build`, `preview`, `deploy` 스크립트가 있으면 Cloudflare 변환 빌드까지 확인하는 것을 선호합니다.
@@ -124,7 +125,7 @@ L3 열이 `O`인 폴더는 자체 `AGENTS.md`가 있으니 그것을 먼저 읽�
 
 ## Next.js와 Tailwind 규칙
 
-- 대부분 Next.js 15/16, React 19, TypeScript, Tailwind CSS v4입니다. `chess`, `five-in-row`, `dream-girl`, `snowcraft`, `bookmark/web`은 Next.js가 아니라 Vite 기반이므로 아래 Next.js 규칙 대신 각 앱의 구조를 따릅니다. 일부 오래된 앱은 Tailwind v3, React 18, ESLint 8을 사용합니다. 버전 차이를 가정하지 말고 앱별 `package.json`과 설정을 확인합니다.
+- 대부분 Next.js 15/16, React 19, TypeScript, Tailwind CSS v4입니다. `chess`, `five-in-row`, `dream-girl`, `snowcraft`, `bookmark/web`, `clipplay-v2`는 Next.js가 아니라 Vite 기반이므로 아래 Next.js 규칙 대신 각 앱의 구조를 따릅니다. 일부 오래된 앱은 Tailwind v3, React 18, ESLint 8을 사용합니다. 버전 차이를 가정하지 말고 앱별 `package.json`과 설정을 확인합니다.
 - Next.js 최신 버전은 학습된 지식과 다를 수 있습니다. API나 파일 규칙이 애매하면 해당 앱의 `node_modules/next/dist/docs/` 또는 공식 문서를 확인한 뒤 작성합니다.
 - App Router를 기본으로 보고, `src/app` 또는 `app` 구조를 따릅니다.
 - UI는 Tailwind utility와 기존 컴포넌트 스타일을 우선합니다. 새 디자인 시스템을 만들기보다 앱 안의 버튼, 카드, 탭, 폼, 토큰을 재사용합니다.
