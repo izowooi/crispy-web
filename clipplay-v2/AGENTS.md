@@ -59,3 +59,13 @@ v1에서 새로 올린 영상을 가져오려면 m4-mini에서 `npm run import`.
 1. `curl https://clip.zowoo.uk/api/health`, `pm2 logs clip --lines 50 --nostream`.
 2. 변환 실패는 편집 화면의 "다시 변환하기". 원인은 `clips.error`에 있다.
 3. 암호를 잊었으면 m4-mini에서 `npm run set-password` 뒤 `pm2 restart clip`. 기존 로그인은 모두 풀린다.
+
+## v1(`clipplay`)을 대신하기
+
+사용자가 실제 폰에서 확인하고 말한 뒤에만 한다. 순서를 지킨다.
+
+1. m4-mini에서 `npm run import`를 한 번 더 돌려 그동안 v1에 올라온 영상을 가져온다. 끝에 실패 0을 확인한다.
+2. 터널에서 `clipplay.zowoo.uk`를 `http://127.0.0.1:5150`으로 바꾼다. 영상 번호가 같고 `/clip/<id>`를 `/c/<id>`로 넘기므로 예전 공유 주소가 그대로 열린다.
+3. m4-mini에서 `pm2 delete clipplay && pm2 save`. 5분마다 되살리려는 LaunchAgent `dev.clipplay.pm2`도 함께 내린다.
+4. 저장소에서 `git rm -r clipplay` 뒤 `git mv clipplay-v2 clipplay`. m4-mini에서는 pull한 뒤 Git에 없는 `.env`를 새 폴더로 옮기고 `pm2 delete clip clip-ops`, 이어서 맥북에서 `./scripts/deploy.sh`.
+5. L2 표, `PROJECTS.md`, `MACHINES.md`, `routines.json`을 고친다. 예전 미디어 폴더와 R2·Pages 프로젝트는 백업을 확인하고 따로 정한다.
